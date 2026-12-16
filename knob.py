@@ -14,6 +14,9 @@ beta = 0 is the context lens "zoom all", beta = 1 is Qwen untouched, beta > 1 sh
     python3.13 -u knob.py sweep --layer 14  beta sweep on sample.txt, lens and random control
     python3.13 -u knob.py swap              who-did-what pairs: does one vector carry word order?
     python3.13 -u knob.py order             does the knot survive if it comes first?
+    python3.13 -u knob.py notes             sealed: how many notes until who-did-what comes back?
+    python3.13 -u knob.py beta              sealed: who-did-what across the knob, with random control
+    add --dtype float32 for the small log-odds (bfloat16 rounds logits about as coarsely as the effect)
     python3.13 -m unittest -v test_knob
 """
 import argparse, json, os, sys, time, webbrowser
@@ -25,7 +28,10 @@ import torch
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASK = 'Retell the passage in your own words, in two or three sentences.'
 MARK = '\x00PASSAGE\x00'
+DTYPE = ''
 BETAS = [0, 0.1, 0.25, 0.5, 1, 1.5, 2, 4]
+ROLE_BETAS = [0, 0.25, 0.5, 1, 1.5, 2, 3]
+NOTES = [1, 2, 4, 8, 16, 32]
 
 
 # ------------------------------------------------------------------ maths
@@ -53,6 +59,11 @@ def contrast(x, beta, w=0):
             d = unit(a * m + beta * (part - a * m))
         y[s:t] = part.norm(dim=-1, keepdim=True) * d
     return y
+
+
+def chord(x, k):
+    """k notes: cut the passage into k contiguous groups and zoom each group to its own mean."""
+    return torch.cat([contrast(part, 0) for part in x.tensor_split(min(k, x.shape[0]))])
 
 
 def rotate_like(x, y, seed=7919):
@@ -195,6 +206,8 @@ def rundir(name):
 
 
 def save(d, data, report):
+    if DTYPE:
+        report = report + f'\nprecision: {DTYPE}\n'
     with open(os.path.join(d, 'results.json'), 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=1)
     with open(os.path.join(d, 'report.md'), 'w', encoding='utf-8') as f:
@@ -275,14 +288,11 @@ def swap(q, args):
     save(rundir('swap'), rows, '\n'.join(out) + '\n')
 
 
-KNOT = 'He sulked, then sat beside her and learned how to tie the knot that holds when everything else gives way.'
-KNOT_FIRST = ('A boy sat beside Old Marta on the pier and learned how to tie the knot that holds when everything else '
-              'gives way. At dawn the fishing boats had left the harbour one by one. Her grandson had wanted to go out '
-              'with the others, but the wind was turning and she told him the sea would be angry by noon. So he stayed, '
-              'while she mended a net that had torn on the rocks the night before.')
-KNOT_LAST = ('At dawn the fishing boats left the harbour one by one. Old Marta stayed on the pier, mending a net that '
-             'had torn on the rocks the night before. Her grandson wanted to go out with the others, but the wind was '
-             'turning and she told him the sea would be angry by noon. ' + KNOT)
+KNOT = 'The boy sat beside Old Marta and learned how to tie the knot that holds when everything else gives way.'
+REST = ('At dawn the fishing boats left the harbour one by one. Old Marta stayed on the pier, mending a net that '
+        'had torn on the rocks the night before. Her grandson had wanted to go out with the others, but the wind was '
+        'turning and she told him the sea would be angry by noon.')
+KNOT_FIRST, KNOT_LAST = f'{KNOT} {REST}', f'{REST} {KNOT}'
 
 
 def order(q, args):
@@ -300,6 +310,72 @@ def order(q, args):
             out.append(f'| {layer} | {name} | {v["first"]:+.2f} | {v["last"]:+.2f} |')
             print(out[-1], flush=True)
     save(rundir('order'), rows, '\n'.join(out) + '\n')
+
+
+def odds(q, item, layer, edit):
+    """Sealed log-odds that Qwen names the true doer, under an edit."""
+    ask = f'Who {item["verb"]} whom in the passage?'
+    stem = f'The one who {item["verb"]} was the'
+    lp = lambda c: q.logp(item['text'], layer, ' ' + c, edit, True, ask, stem)
+    return lp(item['right']) - lp(item['wrong'])
+
+
+def apart(q, item, layer, k):
+    """True if the two nouns fall in different notes."""
+    ids, (s0, s1) = q.prompt(item['text'], f'Who {item["verb"]} whom in the passage?')
+    text, n = item['text'], s1 - s0
+    group = [g for g, part in enumerate(torch.arange(n).tensor_split(min(k, n))) for _ in part]
+    low = text.lower()
+    at = [min(n, len(q.enc(text[:low.index(f'the {w}') + 4 + len(w)]))) - 1 for w in (item['right'], item['wrong'])]
+    return group[at[0]] != group[at[1]]
+
+
+def score(v):
+    return f'{sum(o > 0 for o in v) / len(v):.2f} ({sum(v) / len(v):+.2f})' if v else '-'
+
+
+ROLE_NOTE = ('Sealed. Share of passages where Qwen prefers the true doer (mean log-odds). Chance = 0.50.\n'
+             'Every pair is asked in both role orders, so the mean log-odds cancels what Qwen expects of the nouns.\n')
+
+
+def notes(q, args):
+    items, rows = pairs()[:args.limit or None], []
+    out = ['# how many notes until who did what comes back?', ROLE_NOTE,
+           '"apart" = items where the two nouns fall in different notes, "together" = in the same note.\n',
+           '| layer | notes | event first | event last | nouns apart (n) | nouns together (n) |', '|---|---|---|---|---|---|']
+    for layer in args.layers:
+        for k in NOTES + [0]:                                       # 0 = no lens
+            edit = None if k == 0 else (lambda x, k=k: chord(x, k))
+            new = [dict(layer=layer, notes=k, place=it['place'], verb=it['verb'], right=it['right'],
+                        apart=True if k == 0 else apart(q, it, layer, k), odds=odds(q, it, layer, edit))
+                   for it in items]
+            rows += new
+            v = lambda key, val: [r['odds'] for r in new if r[key] == val]
+            both = (['-', '-'] if k == 0 else
+                    [f'{score(v("apart", a))} ({len(v("apart", a))})' for a in (True, False)])
+            out.append(f'| {layer} | {k or "no lens"} | {score(v("place", "early"))} | {score(v("place", "late"))} '
+                       f'| {both[0]} | {both[1]} |')
+            print(out[-1], flush=True)
+    save(rundir('notes'), rows, '\n'.join(out) + '\n')
+
+
+def beta(q, args):
+    items, rows = pairs()[:args.limit or None], []
+    out = ['# who did what across the knob', ROLE_NOTE,
+           '| layer | beta | knob, event first | knob, event last | random, event first | random, event last |',
+           '|---|---|---|---|---|---|']
+    for layer in args.layers:
+        for b in ROLE_BETAS:
+            cells = []
+            for control in (False, True):
+                new = [dict(layer=layer, beta=b, control=control, place=it['place'], verb=it['verb'],
+                            right=it['right'], odds=odds(q, it, layer, q.edit(b, control=control)))
+                       for it in items]
+                rows += new
+                cells += [score([r['odds'] for r in new if r['place'] == p]) for p in ('early', 'late')]
+            out.append(f'| {layer} | {b} | ' + ' | '.join(cells) + ' |')
+            print(out[-1], flush=True)
+    save(rundir('beta'), rows, '\n'.join(out) + '\n')
 
 
 # ------------------------------------------------------------------ page
@@ -348,10 +424,10 @@ def serve(q, port, open_browser=True):
     srv.serve_forever()
 
 
-def load(name, device=None):
+def load(name, device=None, dtype=None):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
-    dtype = torch.bfloat16 if device == 'cuda' else torch.float32
+    dtype = getattr(torch, dtype) if dtype else torch.bfloat16 if device == 'cuda' else torch.float32
     tok = AutoTokenizer.from_pretrained(name)
     model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation='sdpa').to(device).eval()
     return Qwen(model, tok, device)
@@ -359,11 +435,12 @@ def load(name, device=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('mode', nargs='?', default='serve', choices=['serve', 'sweep', 'swap', 'order'])
+    p.add_argument('mode', nargs='?', default='serve', choices=['serve', 'sweep', 'swap', 'order', 'notes', 'beta'])
     p.add_argument('--model', default='Qwen/Qwen3-1.7B')
     p.add_argument('--device')
+    p.add_argument('--dtype', choices=['bfloat16', 'float32'], help='default: bfloat16 on cuda, float32 on cpu')
     p.add_argument('--layer', type=int, default=14)
-    p.add_argument('--layers', type=int, nargs='+', default=[2, 7, 11, 14, 19, 24])
+    p.add_argument('--layers', type=int, nargs='+', help='default: 2 7 11 14 19 24 (notes, beta: 7 11 14)')
     p.add_argument('--window', type=int, default=0)
     p.add_argument('--text', default=os.path.join(HERE, 'sample.txt'))
     p.add_argument('--max-new', type=int, default=90)
@@ -371,11 +448,15 @@ def main():
     p.add_argument('--port', type=int, default=8767)
     p.add_argument('--no-open', action='store_true')
     args = p.parse_args()
-    q = load(args.model, args.device)
+    args.layers = args.layers or ([7, 11, 14] if args.mode in ('notes', 'beta') else [2, 7, 11, 14, 19, 24])
+    q = load(args.model, args.device, args.dtype)
+    global DTYPE
+    DTYPE = str(q.model.dtype)
+    print(f'model {args.model} on {q.device}, {DTYPE}')
     if args.mode == 'serve':
         serve(q, args.port, not args.no_open)
     else:
-        {'sweep': sweep, 'swap': swap, 'order': order}[args.mode](q, args)
+        {'sweep': sweep, 'swap': swap, 'order': order, 'notes': notes, 'beta': beta}[args.mode](q, args)
 
 
 if __name__ == '__main__':

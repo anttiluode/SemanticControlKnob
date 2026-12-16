@@ -50,6 +50,13 @@ class Maths(unittest.TestCase):
         other[8:] += 1
         self.assertTrue(torch.allclose(K.contrast(self.x, 0.5, 8)[:8], K.contrast(other, 0.5, 8)[:8]))
 
+    def test_chord(self):
+        self.assertTrue(torch.allclose(K.chord(self.x, 1), K.contrast(self.x, 0)))
+        self.assertTrue(torch.allclose(K.chord(self.x, 20), self.x, atol=1e-5))     # a note per token = untouched
+        self.assertTrue(torch.allclose(K.chord(self.x, 99), self.x, atol=1e-5))
+        y = K.chord(self.x, 4)
+        self.assertEqual(len({tuple(r.tolist()) for r in (K.unit(y) * 1e3).round()}), 4)
+
     def test_control_turns_by_the_same_angle(self):
         y = K.contrast(self.x, 0)
         r = K.rotate_like(self.x, y)
@@ -121,6 +128,15 @@ class Model(unittest.TestCase):
             self.assertEqual(sorted(it['text'].replace('.', '').split()), sorted(it['partner'].replace('.', '').split()))
             self.assertNotEqual(it['text'], it['partner'])
 
+    def test_order_uses_the_same_sentences(self):
+        self.assertEqual(sorted(K.KNOT_FIRST.split()), sorted(K.KNOT_LAST.split()))
+        self.assertNotEqual(K.KNOT_FIRST, K.KNOT_LAST)
+
+    def test_nouns_apart(self):
+        for it in K.pairs()[:8]:
+            self.assertFalse(K.apart(self.q, it, 1, 1))
+            self.assertTrue(K.apart(self.q, it, 1, 10_000))
+
     def test_experiments_run(self):
         import argparse, shutil, tempfile
         old, K.HERE_RUNS = K.rundir, tempfile.mkdtemp()
@@ -128,6 +144,8 @@ class Model(unittest.TestCase):
         try:
             K.swap(self.q, argparse.Namespace(layers=[1], limit=2))
             K.order(self.q, argparse.Namespace(layers=[1]))
+            K.notes(self.q, argparse.Namespace(layers=[1], limit=2))
+            K.beta(self.q, argparse.Namespace(layers=[1], limit=2))
             r = self.q.look(self.A, 1, 0.5, sealed=True, control=True, max_new=3)
             self.assertIn('answer', r)
         finally:
