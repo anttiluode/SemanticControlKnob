@@ -1,5 +1,9 @@
 # SemanticControlKnob
 
+Can make things like this: 
+
+![gif](download.gif)
+
 ![pic](pic.png)
 
 One knob for how different a passage's tokens are from each other inside a frozen model. The words never change.
