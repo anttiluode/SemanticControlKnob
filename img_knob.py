@@ -612,7 +612,7 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
   <input type="text" id="pan" placeholder="e.g. a violent storm at sea, oil painting">
   <input type="range" id="alpha" min="0" max="150" value="0">
 
-  <label><input type="checkbox" id="sealed" checked> sealed (text: neutralize pooled CLIP-G + pad tokens)</label>
+  <label><input type="checkbox" id="sealed" checked autocomplete="off"> sealed (text: neutralize pooled CLIP-G + pad tokens)</label>
   <label><input type="checkbox" id="flat"> flat norms (equalize vector lengths rᵢ)</label>
   <label><input type="checkbox" id="control"> random control (same angle per token, random direction)</label>
   <label>random draw number</label><input type="number" id="ctrl_seed" value="7919">
@@ -729,7 +729,7 @@ $('layer').onchange=look;
  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();look()}}));
 $('go').onclick=look;
 $('randseed').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);look()};
-$('reset').onclick=()=>{$('beta').value=100;$('notes').value=0;$('alpha').value=0;$('control').checked=false;$('flat').checked=false;fan();look()};
+$('reset').onclick=()=>{$('beta').value=100;$('notes').value=0;$('alpha').value=0;$('control').checked=false;$('flat').checked=false;$('sealed').checked=true;fan();look()};
 let have=-1;
 function animButtons(on){$('a_go').disabled=on;$('a_stop').disabled=!on;
  ['go','sweep_beta','sweep_notes','sweep_layer'].forEach(i=>$(i).disabled=on)}
@@ -941,7 +941,7 @@ def parser(doc, model, stages, stage, size, port):
     p.add_argument('--stage', default=stage, choices=stages)
     p.add_argument('--step-mode', default='all', choices=['all', 'first', 'early', 'late'])
     p.add_argument('--notes', type=int, default=0)
-    p.add_argument('--sealed', action='store_true')
+    p.add_argument('--sealed', action=argparse.BooleanOptionalAction, default=True, help='text: on unless --no-sealed')
     p.add_argument('--flat', action='store_true')
     p.add_argument('--pan', default='')
     p.add_argument('--alpha', type=float, default=0.0)
