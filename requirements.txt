@@ -1,0 +1,11 @@
+# Windows with an NVIDIA card: install the CUDA build of torch first (see README), or you get the CPU one.
+torch>=2.4
+transformers>=4.51
+diffusers>=0.43          # flux_knob.py needs Flux2KleinPipeline
+accelerate
+safetensors
+numpy
+Pillow
+brotli>=1.2.0            # older versions crash model downloads with "process() takes no keyword arguments"
+imageio                  # these two only for MP4 output from the Animate panel
+imageio-ffmpeg
