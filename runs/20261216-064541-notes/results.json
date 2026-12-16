@@ -1,0 +1,9074 @@
+[
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.808276653289795
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.8573250770568848
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.6891989707946777
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.5455756187438965
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -2.1610095500946045
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 2.1295247077941895
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -1.1149954795837402
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 0.9282793998718262
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.6910219192504883
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 3.989530563354492
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.4809303283691406
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 3.444791793823242
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.918186187744141
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 6.406078338623047
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.665008544921875
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 5.947721242904663
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.09128189086914062
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.4247932434082031
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.12012290954589844
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.2398834228515625
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -2.8644981384277344
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 2.7292003631591797
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -1.9238014221191406
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 1.9918794631958008
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -0.4247722625732422
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 1.2217979431152344
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 0.3445014953613281
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 0.04569053649902344
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.846122741699219
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.7053375244140625
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.812834739685059
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.6275129318237305
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 2.2987747192382812
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -2.397249221801758
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 2.907681465148926
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -2.7159528732299805
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": -0.39488792419433594
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 0.7582015991210938
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": -0.9885463714599609
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 1.2996044158935547
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 2.8524093627929688
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -2.628812789916992
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 2.752880096435547
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -2.5131187438964844
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.922657012939453
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.8899564743042
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.3721923828125
+ },
+ {
+  "layer": 7,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.201026916503906
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 1.1540827751159668
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -1.0834274291992188
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.289818286895752
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.178659439086914
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 1.5486822128295898
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.7834485769271851
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -1.0173890590667725
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 0.883010745048523
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -1.2536754608154297
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 1.8227825164794922
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.2778968811035156
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 3.243284225463867
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -6.119270324707031
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 7.032869100570679
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -6.387514352798462
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 6.653451681137085
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -1.5156078338623047
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 1.9172401428222656
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.9322967529296875
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 1.0208969116210938
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -6.387265205383301
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 6.491154670715332
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -2.582204818725586
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 2.7428226470947266
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 2.3826847076416016
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 0.52813720703125
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -2.4824657440185547
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 2.718170166015625
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.194954872131348
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -5.463321685791016
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.4611358642578125
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.41717529296875
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 0.9059028625488281
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -0.2931175231933594
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 2.1160011291503906
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.9669437408447266
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 1.1540331840515137
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -0.38010406494140625
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": -0.5964088439941406
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 0.9292049407958984
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": -0.4103527069091797
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 1.308267593383789
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 1.377716064453125
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -1.1300315856933594
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 10.870451927185059
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -10.977458953857422
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.706009864807129
+ },
+ {
+  "layer": 7,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.469708442687988
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -1.7535438537597656
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 1.938690185546875
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.2713398933410645
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.1769862174987793
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 4.225995779037476
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -3.332227945327759
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -2.5360376834869385
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 2.729611396789551
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -1.0542774200439453
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 1.5886802673339844
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -2.440410614013672
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 2.629880905151367
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -3.835399627685547
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 6.418920516967773
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -6.886380910873413
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 7.605644345283508
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.3027229309082031
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.8128433227539062
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 0.4733619689941406
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -0.3402271270751953
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -9.261799812316895
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 8.948755264282227
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.144748687744141
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.220458984375
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 3.2284317016601562
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 0.4512195587158203
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -1.7087535858154297
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 1.9279975891113281
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.824859142303467
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -5.060529708862305
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.637808799743652
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.43076229095459
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 5.525948524475098
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -3.3056087493896484
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 1.2249755859375
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.3348922729492188
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.434962749481201
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 0.4170856475830078
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": -1.2359600067138672
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 2.1940364837646484
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 3.7492103576660156
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -1.152496337890625
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 1.8776779174804688
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -1.1029510498046875
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 9.366985321044922
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -9.644168853759766
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 9.476037979125977
+ },
+ {
+  "layer": 7,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -9.265857696533203
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -3.8103983402252197
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 4.508754730224609
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -1.4925307035446167
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 1.108657717704773
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -4.54305499792099
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 6.598883509635925
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -4.203572899103165
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 6.721078801900148
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": 10.962143898010254
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": -6.215184211730957
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -6.539834976196289
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 10.535654067993164
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -4.40822958946228
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 14.778572514653206
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -3.4293802976608276
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 11.003856718540192
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 3.1098623275756836
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -2.2197866439819336
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 2.5692834854125977
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -2.7524871826171875
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -3.546466827392578
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 5.050100326538086
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -3.3880796432495117
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.510058403015137
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 26.53310775756836
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -15.905962944030762
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 6.441806793212891
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -3.399153709411621
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 14.289555072784424
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -10.526564598083496
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 9.088713645935059
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.499900817871094
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 16.248013973236084
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -7.534697532653809
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 8.04365587234497
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -5.018549919128418
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 7.383631229400635
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 2.7914047241210938
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 3.9666519165039062
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 4.1244142055511475
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 4.55717658996582
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 1.658050537109375
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 10.060606002807617
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -2.551118850708008
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 12.518424034118652
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -10.232231140136719
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 14.399011611938477
+ },
+ {
+  "layer": 7,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.7525053024292
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 16.866699814796448
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 13.956090927124023
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 10.157144546508789
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 11.111694365739822
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": -5.169614695012569
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 19.791044557467103
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 7.889452977105975
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 12.671460285317153
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 11.233052253723145
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 13.985459327697754
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 6.599289417266846
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 21.484806537628174
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 9.969295978546143
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 20.4804248213768
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 11.134374856948853
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 21.072047725319862
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 2.917048454284668
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -0.3738822937011719
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 12.125741004943848
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 3.35378360748291
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 4.042728424072266
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 6.100217819213867
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 3.887251853942871
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 18.448649406433105
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 26.34589195251465
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 5.399946212768555
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 14.557814598083496
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 12.432281494140625
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 18.188218593597412
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": -4.167087554931641
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 16.615680694580078
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 5.515286445617676
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 25.383054733276367
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 3.276346206665039
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 23.037139415740967
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 4.486630439758301
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 15.607655048370361
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 13.521949529647827
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 24.268360793590546
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 17.251659482717514
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 16.81513786315918
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 10.998648643493652
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 29.34932279586792
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 18.68775749206543
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 23.71446704864502
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": -3.918649673461914
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 24.909691333770752
+ },
+ {
+  "layer": 7,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 7.306074142456055
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 25.935943603515625
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 29.893795490264893
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 16.214016437530518
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 15.498890399932861
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 33.0049565685913
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 17.132669587619603
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 32.09592163562718
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 27.49687385559082
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 28.6271231174469
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 22.38491678237915
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 11.77639389038086
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 22.697498679161072
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 26.070039749145508
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 34.542513489723206
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 24.1182279586792
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 25.577796578407288
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 2.30157470703125
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -0.8805732727050781
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 10.253233432769775
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 12.822479724884033
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 27.56849956512451
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 28.97711753845215
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 13.788548469543457
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 13.914849281311035
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 40.949252128601074
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 28.813119888305664
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 35.362300872802734
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 28.513659477233887
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 30.017420291900635
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 20.862258434295654
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 21.492943286895752
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 17.406668186187744
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 32.47083282470703
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 19.22797155380249
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 26.019397735595703
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 7.021473407745361
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 18.556177735328674
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 27.541638016700745
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 21.696386098861694
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 22.02945375442505
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 34.39251375198364
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 34.16876792907715
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 31.68320393562317
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 31.23839569091797
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 29.52912950515747
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 23.987284183502197
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 23.585273027420044
+ },
+ {
+  "layer": 7,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 19.09993886947632
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 25.92807388305664
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 25.978420734405518
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 16.809513568878174
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 15.724770545959473
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 28.702511859155493
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 27.935843467712402
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 30.89699494838709
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 29.265555381774902
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 21.725589990615845
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 22.711097955703735
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 14.342403888702393
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 22.116421222686768
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 18.59256911277771
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 25.932395219802856
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 25.174726366996765
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 22.800602912902832
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -0.7455635070800781
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 2.8191890716552734
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 10.61674165725708
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 14.041374683380127
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 21.740707397460938
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 25.77679443359375
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 15.849688529968262
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 12.192864418029785
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 38.82856750488281
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 25.17380142211914
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 34.650447845458984
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 28.2319974899292
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 24.258734226226807
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 20.426939487457275
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 21.96556568145752
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 17.92474889755249
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 23.80362892150879
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 14.884727001190186
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 27.716262817382812
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 8.98918867111206
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 15.528090000152588
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 15.018471240997314
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 23.449090003967285
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 22.501394748687744
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 30.954249143600464
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 31.012306213378906
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 32.15495777130127
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 30.896885871887207
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 23.659186363220215
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 18.078104972839355
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 25.901719570159912
+ },
+ {
+  "layer": 7,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 20.369589805603027
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 3.1754016876220703
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -3.3213868141174316
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 3.518279790878296
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -3.2713851928710938
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 0.3184990882873535
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.19189190864562988
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 1.218433141708374
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.5266103744506836
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.9482955932617188
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 4.316379547119141
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -4.343082427978516
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 4.650419235229492
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -7.701379776000977
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 7.906186819076538
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -8.135162591934204
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 8.428692102432251
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.23901748657226562
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.44867706298828125
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 0.20244216918945312
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.13425254821777344
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.920225143432617
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 5.043952941894531
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.584377288818359
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.810710906982422
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -4.323901176452637
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 5.321353912353516
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -6.030210494995117
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 6.141458511352539
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.318645477294922
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.504184722900391
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 7.732499122619629
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -7.338644027709961
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -2.4468955993652344
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 2.763589859008789
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -2.3321876525878906
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 2.258127212524414
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 1.926614761352539
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.861846923828125
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.2138900756835938
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.7879390716552734
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 0.6508388519287109
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -0.5256576538085938
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": -0.3919830322265625
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 0.7288494110107422
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 7.303586959838867
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -7.340118408203125
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 6.424553871154785
+ },
+ {
+  "layer": 11,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -6.18845272064209
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -0.39656829833984375
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 0.22972869873046875
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 1.946352481842041
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.135669231414795
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 3.4537596702575684
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -2.9048736095428467
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -0.04568123817443848
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 0.5901651382446289
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.241548538208008
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 3.772907257080078
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.962207794189453
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 4.294927597045898
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -7.11561393737793
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 7.623004913330078
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -8.363069295883179
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 8.722549200057983
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -2.043886184692383
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 2.2150630950927734
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 0.38309288024902344
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -0.10047721862792969
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -5.619709014892578
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 5.993661880493164
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.277837753295898
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.256315231323242
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 0.028749465942382812
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 2.054727554321289
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -7.594707489013672
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 7.758984565734863
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 7.6165266036987305
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -7.500448226928711
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.758237838745117
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.645286560058594
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -5.545903205871582
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 6.555231094360352
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -2.7879257202148438
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 2.5177268981933594
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.5696945190429688
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.6202640533447266
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.108518600463867
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.8339576721191406
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": -1.4025077819824219
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 2.6663589477539062
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": -0.16908836364746094
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 0.42160987854003906
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 7.3586626052856445
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -7.425894737243652
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 5.112030029296875
+ },
+ {
+  "layer": 11,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -4.902074813842773
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 0.9674205780029297
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -0.8619308471679688
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 5.682109743356705
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -5.621047765016556
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 5.036091327667236
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -2.679408073425293
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -3.5686885118484497
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 5.077345430850983
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.465677261352539
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 4.709434509277344
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -4.0433454513549805
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 5.594892501831055
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -3.7788867950439453
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 4.726062297821045
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.093568801879883
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 8.317968845367432
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.5270099639892578
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.21157264709472656
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 1.6637649536132812
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -0.9728851318359375
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -6.626985549926758
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 6.778802871704102
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -7.271638870239258
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 6.594566345214844
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -2.3255996704101562
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 4.255865097045898
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -0.30075836181640625
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 2.7281742095947266
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.744925498962402
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.177351951599121
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 6.677743911743164
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -6.994061470031738
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -0.23821640014648438
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 1.7086601257324219
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -5.469151496887207
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 4.253288269042969
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.536235809326172
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.1416454315185547
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.8566436767578125
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.6003990173339844
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 2.166135787963867
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 0.7939414978027344
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 1.935220718383789
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -0.28466033935546875
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 7.349947929382324
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -6.715742111206055
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 9.384134292602539
+ },
+ {
+  "layer": 11,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.677634239196777
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -4.912189483642578
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 2.2313766479492188
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -3.6502150297164917
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 3.6775169372558594
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -6.8162771463394165
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 9.163079336285591
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -6.607404258102179
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 10.827784853056073
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": 7.289457321166992
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": -5.221403121948242
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -8.529190063476562
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 11.373884201049805
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -2.9992637634277344
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 12.176158428192139
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -1.6107940673828125
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 9.305076271295547
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 2.328420639038086
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -2.4176578521728516
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 4.519039154052734
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -3.5062971115112305
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": 3.813344955444336
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": -2.441314697265625
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": 0.2197132110595703
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": -0.3977489471435547
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 27.79481315612793
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -19.290386199951172
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 23.877572059631348
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -17.506256103515625
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 11.762933731079102
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -11.92735767364502
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 12.017467260360718
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -11.045483112335205
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 4.9437360763549805
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.8420867919921875
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 2.1776180267333984
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.1796483993530273
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 5.228099822998047
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 2.7145333290100098
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 5.807862997055054
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 2.4125616550445557
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 7.265663146972656
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -0.15695953369140625
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 12.895159721374512
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -5.90941047668457
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 12.029016494750977
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -10.604419708251953
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 14.194440841674805
+ },
+ {
+  "layer": 11,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -10.952230453491211
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 14.044854760169983
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 5.916999816894531
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 15.189866960048676
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 10.742660820484161
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": -11.024197518825531
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 20.61690330505371
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 0.6982634477317333
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 17.589265573769808
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 8.943443298339844
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 12.93136215209961
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 16.616592407226562
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 23.756814002990723
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 4.6019439697265625
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 18.186902165412903
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 15.015934467315674
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 17.091609120368958
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -0.6944589614868164
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -2.6611413955688477
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 7.966320037841797
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 0.5270881652832031
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 7.321741104125977
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 7.68385124206543
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 17.76541233062744
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 20.456287384033203
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 26.59499740600586
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 3.642770767211914
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 30.21636962890625
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 9.757144927978516
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 12.96345567703247
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": -2.528697967529297
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 23.258256196975708
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 9.080467224121094
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 16.115294456481934
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 3.8600101470947266
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 21.951340198516846
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 8.072708129882812
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 12.584051370620728
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 10.291481018066406
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 20.09551851451397
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 14.669933324679732
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 19.200800895690918
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 12.052976608276367
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 31.7794771194458
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 25.67874526977539
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 22.875770568847656
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": -3.3055953979492188
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 26.594271659851074
+ },
+ {
+  "layer": 11,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 7.53325080871582
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 10.550824165344238
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 10.213519096374512
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 8.092589855194092
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 5.189331531524658
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 17.157722055912018
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 24.60110241593793
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 18.91159605732537
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 20.72149991989147
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 23.016944408416748
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 14.001279830932617
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 7.354038238525391
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 15.591390132904053
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 2.4898948669433594
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 18.52340167760849
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 13.806426882743835
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 20.94308912754059
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -1.6944079399108887
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -0.1392822265625
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 5.310547351837158
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 8.324821472167969
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": -3.1049537658691406
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 0.4083061218261719
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 8.957590103149414
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": -1.0714569091796875
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 27.126803398132324
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 17.751980781555176
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 29.09154510498047
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 18.602163314819336
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 12.4105224609375
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 12.808881759643555
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 15.136480808258057
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 12.33102822303772
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 3.8900146484375
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 2.7515182495117188
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 15.983972549438477
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 5.765148162841797
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 3.047828435897827
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 10.617368876934052
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 19.4210587143898
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 14.60649859905243
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 29.399900436401367
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 20.68588924407959
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 28.92540979385376
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 21.47398090362549
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 25.52670383453369
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 16.74124050140381
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 21.10502862930298
+ },
+ {
+  "layer": 11,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 16.664660453796387
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 21.60174036026001
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 18.451501846313477
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 8.86905288696289
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 4.449497699737549
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 16.72200394794345
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 20.12954401971183
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 20.288068055839176
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 22.094058752059965
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 20.894032955169678
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 18.22123622894287
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 8.85504150390625
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 13.10134220123291
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 13.15923285484314
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 22.990185618400574
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 14.090335607528687
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 20.4495689868927
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -0.8771324157714844
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 2.6274375915527344
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 4.933142185211182
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 6.930419921875
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 11.693546295166016
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 16.41279697418213
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 10.631134033203125
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": -2.954421043395996
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 34.47850227355957
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 19.757472038269043
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 27.84734344482422
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 20.41546630859375
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 20.17478609085083
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 18.36351776123047
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 13.990873336791992
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 11.206207513809204
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 12.278968334197998
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 4.779315948486328
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 15.649667263031006
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": 5.8548502922058105
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 10.26410299539566
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 13.314629048109055
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 17.376522421836853
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 13.559238195419312
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 26.03105139732361
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 25.385645866394043
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 28.25101900100708
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 20.00742197036743
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 21.726863384246826
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 18.1777663230896
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 21.053590774536133
+ },
+ {
+  "layer": 11,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 16.915821075439453
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.2300052642822266
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.283174991607666
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 3.0159950256347656
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.7290611267089844
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 0.3618679344654083
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.9145189523696899
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 0.4835621118545532
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.48003894090652466
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -7.182309150695801
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 7.5164947509765625
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -6.5662126541137695
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 6.937909126281738
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.092045068740845
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 5.4057252407073975
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.472832202911377
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 5.875938653945923
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -1.0936527252197266
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 1.263671875
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.7327556610107422
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 1.0098285675048828
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.145185470581055
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.333131790161133
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -3.7636451721191406
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 3.941061019897461
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -2.974203109741211
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 4.48829460144043
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -3.540956497192383
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 3.7368087768554688
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 8.372251510620117
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -8.486395835876465
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 8.435494422912598
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -8.04333782196045
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 1.1108512878417969
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -0.7469501495361328
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 1.6479835510253906
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.443878173828125
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 1.3521156311035156
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.0034961700439453
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 1.6536884307861328
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.0282974243164062
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 3.223834991455078
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -2.915865898132324
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 1.5409526824951172
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -1.1418914794921875
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.1432523727417
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.237358093261719
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 7.011180877685547
+ },
+ {
+  "layer": 14,
+  "notes": 1,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -6.79963493347168
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -0.46936988830566406
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 0.42423439025878906
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 2.4763145446777344
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -2.2905311584472656
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 1.0148859024047852
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -1.2762575149536133
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -0.5213230848312378
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 0.842527449131012
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -5.263456344604492
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 5.933195114135742
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -6.347381591796875
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 6.6056718826293945
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -4.7982354164123535
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 5.497511386871338
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -5.695457458496094
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 6.105687856674194
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -1.6163520812988281
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 1.7721939086914062
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.5610504150390625
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": 0.8760738372802734
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.206607818603516
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.280012130737305
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -4.392555236816406
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 4.320793151855469
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 1.052328109741211
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 1.1566486358642578
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": -5.0024614334106445
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 5.454647064208984
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 9.607328414916992
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -9.680034637451172
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 7.195448875427246
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -7.032078742980957
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -1.8468027114868164
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 2.921731948852539
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 1.060028076171875
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -1.0792198181152344
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.2142810821533203
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -1.1422462463378906
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 0.895721435546875
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": -0.4703407287597656
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 0.3987236022949219
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": 1.0715198516845703
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 0.42881011962890625
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -0.1453266143798828
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.761796951293945
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -8.728252410888672
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 7.290914535522461
+ },
+ {
+  "layer": 14,
+  "notes": 2,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -7.209747314453125
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 0.1405658721923828
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -0.2168598175048828
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": 5.705270767211914
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -5.3216341733932495
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": 1.502159595489502
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": -0.25267887115478516
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -2.3132244050502777
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 3.3740438520908356
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -2.321807861328125
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 3.428609848022461
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -3.6186981201171875
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 5.186479568481445
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -3.7390213012695312
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 5.144906759262085
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -4.870138168334961
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 7.107551336288452
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": -0.008832931518554688
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -0.11405754089355469
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 0.8757905960083008
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -0.16730880737304688
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -7.096208572387695
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 6.959632873535156
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -6.934629440307617
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 6.540172576904297
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 0.5200843811035156
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 2.576335906982422
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 1.4668693542480469
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": 1.6222600936889648
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 9.263995170593262
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -8.825724601745605
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 8.283747673034668
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -8.238282203674316
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 3.6090707778930664
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -2.260523796081543
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": -3.427114486694336
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": 2.844087600708008
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.324026107788086
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 0.2998638153076172
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.5239639282226562
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 0.07194900512695312
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 4.124723434448242
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -1.0446605682373047
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 4.524251937866211
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -2.1469593048095703
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 8.305770874023438
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -7.858639717102051
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 10.24648380279541
+ },
+ {
+  "layer": 14,
+  "notes": 4,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -9.303446769714355
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -0.9670143127441406
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": -1.3370018005371094
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": false,
+  "odds": -1.6547317504882812
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": false,
+  "odds": 1.4263877868652344
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -2.8799989819526672
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 4.782336711883545
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": false,
+  "odds": -5.850218694657087
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": false,
+  "odds": 8.11181654036045
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": 6.1637372970581055
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": -5.926219940185547
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": false,
+  "odds": -4.367958068847656
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": false,
+  "odds": 6.373756408691406
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -4.618722915649414
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 8.413203775882721
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": false,
+  "odds": -2.879558563232422
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": false,
+  "odds": 8.570583462715149
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 2.0787506103515625
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -2.1602067947387695
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": false,
+  "odds": 3.4306468963623047
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": false,
+  "odds": -2.3940916061401367
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": 1.4981136322021484
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 0.023193359375
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": false,
+  "odds": -2.518198013305664
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": false,
+  "odds": 1.3400592803955078
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 17.92972469329834
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -10.030189514160156
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": false,
+  "odds": 18.26156759262085
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": false,
+  "odds": -10.034319877624512
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 9.188589096069336
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -9.635714054107666
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": false,
+  "odds": 9.911752223968506
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": false,
+  "odds": -9.292362451553345
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 7.101709365844727
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -4.3894453048706055
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": false,
+  "odds": 4.069414138793945
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": false,
+  "odds": -3.9015769958496094
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 2.9302520751953125
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 3.759632110595703
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": false,
+  "odds": 4.431329727172852
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": false,
+  "odds": 2.5463294982910156
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 6.4149980545043945
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -0.9727897644042969
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": false,
+  "odds": 9.358019828796387
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": false,
+  "odds": -3.601480484008789
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 11.579707145690918
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -10.257637977600098
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": false,
+  "odds": 12.396052360534668
+ },
+ {
+  "layer": 14,
+  "notes": 8,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": false,
+  "odds": -9.97645092010498
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 5.042646169662476
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": -0.5371627807617188
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 7.805973052978516
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 3.3603436946868896
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": -8.506673038005829
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 8.881354302167892
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": -3.6578134894371033
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 7.950847774744034
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 1.94207763671875
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 2.1786861419677734
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 9.524326801300049
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 11.32110047340393
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": -3.9150142669677734
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 7.44314169883728
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 0.3242759704589844
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 8.746671617031097
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -1.3496589660644531
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -3.1142578125
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 4.809728622436523
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -1.8781909942626953
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 1.6004085540771484
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 4.671857833862305
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 5.35597038269043
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 11.261425971984863
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 5.180171966552734
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 4.722701072692871
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 17.90962028503418
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 7.051876068115234
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 8.377623558044434
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": -6.201384544372559
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 14.414582133293152
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 2.7638492584228516
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 4.878472328186035
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -2.1915788650512695
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 6.834103107452393
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -5.0061726570129395
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 6.014446258544922
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 6.954512119293213
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 10.182243347167969
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 9.062108755111694
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 9.654170036315918
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 1.1597919464111328
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 20.73348379135132
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 7.562704563140869
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 10.565051078796387
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": -6.699023246765137
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 15.192573547363281
+ },
+ {
+  "layer": 14,
+  "notes": 16,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 0.9236068725585938
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 0.09962844848632812
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": -2.383155345916748
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 3.5621376037597656
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 0.3838462829589844
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 2.1270620226860046
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 8.930280018597841
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 3.8686108556285035
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 7.655714392688424
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 0.9020993709564209
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": -2.9689865112304688
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 0.6193771362304688
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": -0.6302337646484375
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": -3.129760652780533
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 2.321437954902649
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": 0.5816726684570312
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 7.886670984327793
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 0.8162937164306641
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": -0.6178607940673828
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 2.2765941619873047
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 4.826820135116577
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": -5.037876605987549
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": -1.9578251838684082
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 0.8420329093933105
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": -0.05551338195800781
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 2.9490814208984375
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": -1.3320121765136719
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 12.015312194824219
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 6.903217315673828
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 4.3964619636535645
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 1.3347282409667969
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 8.557946920394897
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 5.540512323379517
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": -1.6870880126953125
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -2.9442296028137207
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 5.090431451797485
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -0.751953125
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 2.552753508090973
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 4.533086955547333
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 6.733606338500977
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 8.203046828508377
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 11.22554960846901
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": -0.6836204528808594
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 14.322440832853317
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 4.075948715209961
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 3.9072232246398926
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": -0.5860939025878906
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 8.683149576187134
+ },
+ {
+  "layer": 14,
+  "notes": 32,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 4.978647232055664
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 4.945556640625
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": 1.5900077819824219
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "dog",
+  "apart": true,
+  "odds": 3.9574966430664062
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "chased",
+  "right": "cat",
+  "apart": true,
+  "odds": -0.2911186218261719
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 2.996778945904225
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 5.728492159047164
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "boy",
+  "apart": true,
+  "odds": 2.1012037968976074
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "warned",
+  "right": "fisherman",
+  "apart": true,
+  "odds": 8.38941001895364
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 1.849990725517273
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 1.8340568542480469
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "doctor",
+  "apart": true,
+  "odds": 0.6986236572265625
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "paid",
+  "right": "farmer",
+  "apart": true,
+  "odds": 0.11384201049804688
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": -0.3567962646484375
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 4.968174170702696
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "girl",
+  "apart": true,
+  "odds": -0.5949325561523438
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "carried",
+  "right": "man",
+  "apart": true,
+  "odds": 8.03000271320343
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": -1.1107254028320312
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 0.5534000396728516
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "fox",
+  "apart": true,
+  "odds": 2.339986801147461
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "followed",
+  "right": "goat",
+  "apart": true,
+  "odds": 4.4719274044036865
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": -2.367837905883789
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": 0.7797203063964844
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "nurse",
+  "apart": true,
+  "odds": 0.6569123268127441
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "thanked",
+  "right": "baker",
+  "apart": true,
+  "odds": -0.8799138069152832
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 9.631763458251953
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 3.4252243041992188
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "king",
+  "apart": true,
+  "odds": 9.703018188476562
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "called",
+  "right": "sailor",
+  "apart": true,
+  "odds": 7.5355305671691895
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 7.822212219238281
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 6.2912843227386475
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "horse",
+  "apart": true,
+  "odds": 7.447010278701782
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "pushed",
+  "right": "bull",
+  "apart": true,
+  "odds": 5.7117462158203125
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": -0.13601303100585938
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -2.0922203063964844
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "teacher",
+  "apart": true,
+  "odds": 3.680988073348999
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "helped",
+  "right": "driver",
+  "apart": true,
+  "odds": -0.11411666870117188
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 3.548667997121811
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 6.265857823193073
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "woman",
+  "apart": true,
+  "odds": 6.742925524711609
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "painted",
+  "right": "child",
+  "apart": true,
+  "odds": 8.02846673130989
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 14.00251355022192
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 5.867061495780945
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "monk",
+  "apart": true,
+  "odds": 13.619419381022453
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "taught",
+  "right": "soldier",
+  "apart": true,
+  "odds": 4.737361907958984
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 4.950019836425781
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "early",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 4.148423910140991
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "hunter",
+  "apart": true,
+  "odds": 8.196514129638672
+ },
+ {
+  "layer": 14,
+  "notes": 0,
+  "place": "late",
+  "verb": "found",
+  "right": "priest",
+  "apart": true,
+  "odds": 5.337601184844971
+ }
+]
