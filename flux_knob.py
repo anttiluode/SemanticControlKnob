@@ -16,6 +16,8 @@ the states of an empty prompt there, so only the word slots carry the prompt.
 
 Needs a recent diffusers (0.43 or newer has Flux2KleinPipeline). Model: Apache 2.0.
 """
+import faulthandler
+import sys
 import threading
 
 import torch
@@ -25,6 +27,22 @@ from img_knob import (cli_sweep, contrast_1d, contrast_2d, metrics, pan_shift, p
 
 MODEL_ID = 'black-forest-labs/FLUX.2-klein-4B'
 MARK = 'PROMPTGOESHERE'
+
+
+def memory_line():
+    """Free RAM and free commit (RAM + page file) on Windows; loading needs roughly 16 GB."""
+    if sys.platform != 'win32':
+        return None
+    import ctypes
+
+    class Status(ctypes.Structure):
+        _fields_ = [('length', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [
+            (n, ctypes.c_ulonglong) for n in ('phys', 'free_phys', 'commit', 'free_commit', 'virt', 'free_virt', 'ext')]
+
+    st = Status(length=ctypes.sizeof(Status))
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st))
+    gb = 1024 ** 3
+    return f'free RAM {st.free_phys / gb:.1f} GB of {st.phys / gb:.1f}, free commit (RAM + page file) {st.free_commit / gb:.1f} GB'
 
 PAGE_TEXT = (
     ('SDXL-Turbo', 'FLUX.2 klein 4B'),
@@ -299,8 +317,11 @@ class KleinLens:
 
 
 def main():
+    faulthandler.enable()       # a crash below Python (bad memory access) prints where it happened
     p = parser(__doc__, MODEL_ID, stages=['double', 'single', 'all'], stage='double', size=768, port=8769)
     a = p.parse_args()
+    if memory_line():
+        print(memory_line(), flush=True)
     lens = KleinLens(a.model, a.device)
     if a.sweep:
         cli_sweep(lens, a)
