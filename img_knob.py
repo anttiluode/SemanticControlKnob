@@ -6,6 +6,9 @@ Applies the exact same norm-preserving contrast math as SemanticControlKnob:
 with matched-angle random rotation control (rotate_like), multi-note/tile splits (notes),
 centroid panning (pan), and a leak-free sealed mode for SDXL text conditioning.
 
+Layers: the text lens can edit the word states inside the two CLIP text encoders (clip_layer, 0 = their
+output), the spatial lens one transformer block inside the chosen UNet stage (block, 0 = the stage outputs).
+
 Run local web UI:
     python3.13 img_knob.py
 
@@ -14,6 +17,8 @@ Run CLI sweeps (saves a labeled PNG contact sheet + results.json in runs/):
     python3.13 -u img_knob.py --sweep notes --target text --sealed
     python3.13 -u img_knob.py --sweep beta --target spatial --stage mid
     python3.13 -u img_knob.py --sweep notes --target spatial --stage up0
+    python3.13 -u img_knob.py --sweep layer --target spatial --stage all --beta 3
+    python3.13 -u img_knob.py --sweep layer --target text --beta 0
 """
 import argparse
 import base64
@@ -135,6 +140,25 @@ def metrics(x, y):
     )
 
 
+def as_map(h):
+    """UNet activations as (H, W, C): stage outputs are (B, C, H, W), inner blocks are (B, H*W, C)."""
+    if h.dim() == 4:
+        return h[0].float().permute(1, 2, 0)
+    side = int(round(h.shape[1] ** 0.5))
+    return h[0].float().reshape(side, side, h.shape[2])
+
+
+def with_map(h, feat):
+    out = h.clone()
+    out[0] = (feat.permute(2, 0, 1) if h.dim() == 4 else feat.reshape(h.shape[1], h.shape[2])).to(h.dtype)
+    return out
+
+
+def spread(n, k=10):
+    """Up to k layer numbers spread evenly over 1..n."""
+    return sorted({round(1 + i * (n - 1) / max(1, k - 1)) for i in range(min(k, n))})
+
+
 # ------------------------------------------------------------------ SDXL-Turbo wrapper
 class TurboLens:
     def __init__(self, model_id=MODEL_ID, device=None):
@@ -172,6 +196,9 @@ class TurboLens:
             'up1': list(self.unet.up_blocks[1].attentions),
         }
         self.stages['all'] = sum(self.stages.values(), [])
+        self.blocks = {k: [b for t in v for b in t.transformer_blocks] for k, v in self.stages.items()}
+        self.encoders = [getattr(e, 'text_model', e).encoder.layers for e in (self.pipe.text_encoder, self.pipe.text_encoder_2)]
+        self.clip_layers = len(self.encoders[1]) - 1     # the pipeline reads the next-to-last layer
         self.empty_pe, self.empty_pooled, _ = self.encode('')
 
     @torch.no_grad()
@@ -190,10 +217,40 @@ class TurboLens:
         self.cache[key] = res
         return res
 
+    def modules(self, stage, block):
+        if block <= 0:
+            return self.stages[stage]
+        return [self.blocks[stage][min(block, len(self.blocks[stage])) - 1]]
+
     @torch.no_grad()
-    def spatial_means(self, prompt, stage, steps, size, seed):
+    def encode_through(self, prompt, clip_layer, edit, eos):
+        """Encode with the word states edited after CLIP layer `clip_layer`; the later layers then read them."""
+        small, big = self.encoders
+        deep = max(1, min(clip_layer, len(big) - 1))
+        shallow = max(1, round(deep * (len(small) - 1) / (len(big) - 1)))
+        stats, hooks = {}, []
+        for layers, depth, name in ((small, shallow, 'small'), (big, deep, 'big')):
+            def hook(mod, inp, out, name=name):
+                h = (out[0] if isinstance(out, tuple) else out).clone()
+                x = h[0, 1:eos].float()
+                y = edit(x)
+                h[0, 1:eos] = y.to(h.dtype)
+                stats[name] = (x, y)
+                return (h,) + out[1:] if isinstance(out, tuple) else h
+            # prepend: newer transformers records hidden states in a hook of its own, which must see the edit
+            hooks.append(layers[depth - 1].register_forward_hook(hook, prepend=True))
+        try:
+            pe, _, pooled, _ = self.pipe.encode_prompt(
+                prompt=prompt, device=self.device, num_images_per_prompt=1, do_classifier_free_guidance=False)
+        finally:
+            for h in hooks:
+                h.remove()
+        return pe.detach().clone(), pooled.detach().clone(), stats['big']
+
+    @torch.no_grad()
+    def spatial_means(self, prompt, stage, steps, size, seed, block=0):
         """Record per-step, per-module spatial mean vectors for panning in spatial mode."""
-        key = ('smean', prompt, stage, steps, size, seed)
+        key = ('smean', prompt, stage, block, steps, size, seed)
         if key in self.cache:
             return self.cache[key]
         pe, pooled, _ = self.encode(prompt)
@@ -205,10 +262,11 @@ class TurboLens:
             state['step'] += 1
 
         hooks.append(self.unet.register_forward_pre_hook(on_unet))
-        for idx, mod in enumerate(self.stages[stage]):
+        for idx, mod in enumerate(self.modules(stage, block)):
             def grab(m, inp, out, idx=idx):
                 h = out[0] if isinstance(out, tuple) else (out.sample if hasattr(out, 'sample') else out)
-                means[(state['step'], idx)] = h[0].float().permute(1, 2, 0).reshape(-1, h.shape[1]).mean(0).detach().clone()
+                feat = as_map(h)
+                means[(state['step'], idx)] = feat.reshape(-1, feat.shape[-1]).mean(0).detach().clone()
             hooks.append(mod.register_forward_hook(grab))
         try:
             self.pipe(
@@ -234,23 +292,31 @@ class TurboLens:
     @torch.no_grad()
     def generate(self, prompt, target='text', beta=1.0, notes=0, stage='mid', step_mode='all',
                  sealed=False, flat=False, control=False, pan='', alpha=0.0,
-                 steps=4, size=512, seed=42, ctrl_seed=7919):
+                 steps=4, size=512, seed=42, ctrl_seed=7919, block=0, clip_layer=0):
         pe, pooled, eos = self.encode(prompt)
         pe, pooled = pe.clone(), pooled.clone()
         stat_x, stat_y = None, None
-        hooks = []
+        hooks, edited = [], set()
 
         # --- Text lens (cross-attention conditioning)
         if target in ('text', 'both'):
-            x = pe[0, 1:eos].float()
-            y = contrast_1d(x, beta, notes=notes, flat=flat)
-            if control and (beta != 1.0 or flat):
-                y = rotate_like(x, y, seed=ctrl_seed)
+            def edit_words(x):
+                y = contrast_1d(x, beta, notes=notes, flat=flat)
+                return rotate_like(x, y, seed=ctrl_seed) if control and (beta != 1.0 or flat) else y
+
+            if clip_layer > 0 and (beta != 1.0 or flat):
+                pe, pooled, (x, y) = self.encode_through(prompt, clip_layer, edit_words, eos)
+            else:
+                x = pe[0, 1:eos].float()
+                y = edit_words(x)
+                pe[0, 1:eos] = y.to(pe.dtype)
             if pan.strip() and alpha != 0.0:
                 t_pe, _, t_eos = self.encode(pan.strip())
                 t_mean = t_pe[0, 1:t_eos].float().mean(0)
-                y = pan_shift(y, t_mean, alpha, control=control and beta == 1.0, seed=ctrl_seed)
-            pe[0, 1:eos] = y.to(pe.dtype)
+                moved = pan_shift(pe[0, 1:eos].float(), t_mean, alpha, control=control and beta == 1.0, seed=ctrl_seed)
+                pe[0, 1:eos] = moved.to(pe.dtype)
+                if x.shape == moved.shape:          # metrics of a CLIP-layer edit stay those of the edit itself
+                    y = moved
             if sealed:
                 # Close both SDXL bypasses: padding tokens + pooled CLIP-G ResNet conditioning
                 pe[0, eos:77] = self.empty_pe[0, eos:77].to(pe.dtype)
@@ -259,11 +325,11 @@ class TurboLens:
 
         # --- Spatial lens (UNet Transformer2DModel feature maps)
         if target in ('spatial', 'both'):
-            pan_means = (self.spatial_means(pan.strip(), stage, steps, size, seed)
+            pan_means = (self.spatial_means(pan.strip(), stage, steps, size, seed, block)
                          if (pan.strip() and alpha != 0.0) else None)
             state = dict(step=-1)
             hooks.append(self.unet.register_forward_pre_hook(lambda m, i: state.__setitem__('step', state['step'] + 1)))
-            mods = self.stages[stage]
+            mods = self.modules(stage, block)
             for idx, mod in enumerate(mods):
                 def edit_spatial(m, inp, out, idx=idx):
                     nonlocal stat_x, stat_y
@@ -271,8 +337,8 @@ class TurboLens:
                         return None
                     is_tup = isinstance(out, tuple)
                     h = out[0] if is_tup else (out.sample if hasattr(out, 'sample') else out)
-                    B, C, H, W = h.shape
-                    feat = h[0].float().permute(1, 2, 0)  # (H, W, C)
+                    feat = as_map(h)
+                    H, W, C = feat.shape
                     x2 = feat.reshape(H * W, C)
                     y_feat = contrast_2d(feat, beta, notes=notes, flat=flat)
                     y2 = y_feat.reshape(H * W, C)
@@ -281,10 +347,10 @@ class TurboLens:
                     if pan_means is not None and (state['step'], idx) in pan_means:
                         y2 = pan_shift(y2, pan_means[(state['step'], idx)], alpha,
                                        control=control and beta == 1.0, seed=ctrl_seed + idx)
+                    edited.add(idx)
                     if stat_x is None or target == 'spatial':
                         stat_x, stat_y = x2, y2
-                    h_new = h.clone()
-                    h_new[0] = y2.reshape(H, W, C).permute(2, 0, 1).to(h.dtype)
+                    h_new = with_map(h, y2.reshape(H, W, C))
                     if is_tup:
                         return (h_new,) + out[1:]
                     if hasattr(out, 'sample'):
@@ -304,7 +370,18 @@ class TurboLens:
                 h.remove()
 
         info = metrics(stat_x, stat_y) if stat_x is not None else dict(tokens=0, angle=0, angle_knob=0, cos=1, rank=0, rank_knob=0)
+        info['blocks'] = len(edited)
         return img, info
+
+    def layer_sweep(self, req):
+        """The current setting applied one layer at a time."""
+        if req.get('target', 'text') == 'text':
+            key, n = 'clip_layer', self.clip_layers
+        else:
+            key, n = 'block', len(self.blocks[req.get('stage', 'mid')])
+        for k in spread(n):
+            img, m = self.generate(**dict(req, **{key: k}))
+            yield f'{key} {k}/{n}', img, m
 
     def base_image(self, prompt, steps, size, seed, sealed=False, target='text'):
         key = ('base', prompt, steps, size, seed, sealed if target in ('text', 'both') else False)
@@ -384,7 +461,7 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
 <span id="err"></span></header>
 <main>
 <section>
- <div class="card"><h3>Prompt & Seed</h3>
+ <div class="card"><h3>Prompt & Seed <span style="text-transform:none">(Enter renders, Shift+Enter is a new line)</span></h3>
   <textarea id="prompt">A red dog chasing a blue cat on a snowy harbour pier at dawn</textarea>
   <div class="presets">
    <button onclick="setP('A red dog chasing a blue cat on a snowy harbour pier at dawn')">Dog → Cat</button>
@@ -407,6 +484,9 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
    <option value="spatial">Spatial lens (UNet 2D attention patches)</option>
    <option value="both">Both (text + spatial)</option>
   </select>
+
+  <label><span id="layer_name">layer</span>: <b id="o_layer"></b></label>
+  <input type="range" id="layer" min="0" max="1" value="0">
 
   <label>contrast β: <b id="o_beta">1.00</b></label>
   <input type="range" id="beta" min="0" max="350" value="100">
@@ -438,6 +518,7 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
   <label><input type="checkbox" id="sealed" checked> sealed (text: neutralize pooled CLIP-G + pad tokens)</label>
   <label><input type="checkbox" id="flat"> flat norms (equalize vector lengths rᵢ)</label>
   <label><input type="checkbox" id="control"> random control (same angle per token, random direction)</label>
+  <label>random draw number</label><input type="number" id="ctrl_seed" value="7919">
 
   <div class="row" style="margin-top:12px">
    <button class="primary" id="go">Render</button>
@@ -446,6 +527,7 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
   <div class="row" style="margin-top:8px">
    <button id="sweep_beta">Sweep β (Knob vs Random)</button>
    <button id="sweep_notes">Sweep Notes (β=0)</button>
+   <button id="sweep_layer">Sweep Layers</button>
   </div>
  </div>
 </section>
@@ -467,6 +549,18 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const BOOT=/*BOOT*/null;
+const layerKey=()=>$('target').value==='text'?'clip':'unet';
+const chosen={clip:0,unet:0};
+function layers(){
+ const t=$('target').value, k=layerKey(), n=k==='clip'?BOOT.clip:BOOT.blocks[$('stage').value];
+ chosen[k]=Math.min(chosen[k],n);
+ $('layer').max=n; $('layer').value=chosen[k];
+ $('layer_name').textContent=k==='clip'?'CLIP layer (text encoders)':'UNet block inside the stage';
+ $('o_layer').textContent=chosen[k]?`${chosen[k]} of ${n}`:(k==='clip'?'encoder output':'stage outputs');
+ $('stage').disabled=$('step_mode').disabled=(t==='text');
+ $('sealed').disabled=(t==='spatial');
+}
 function setP(s){$('prompt').value=s;look()}
 function setB(v){$('beta').value=v;fan();look()}
 function fan(){
@@ -479,6 +573,7 @@ function fan(){
 }
 const params=()=>({
  prompt:$('prompt').value, target:$('target').value, beta:$('beta').value/100, notes:+$('notes').value,
+ block:chosen.unet, clip_layer:chosen.clip, ctrl_seed:+$('ctrl_seed').value,
  stage:$('stage').value, step_mode:$('step_mode').value, sealed:$('sealed').checked, flat:$('flat').checked,
  control:$('control').checked, pan:$('pan').value, alpha:$('alpha').value/100,
  steps:+$('steps').value, size:+$('size').value, seed:+$('seed').value
@@ -491,16 +586,19 @@ async function post(path,body){
  finally{document.body.classList.remove('busy');}
 }
 const st=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+let turn=0;
 async function look(){
- fan();
- const p=params(), r=await post('/look', p);
+ fan(); layers();
+ const mine=++turn, p=params(), r=await post('/look', p);
+ if(mine!==turn)return;
  $('img_k').src=r.knob; $('img_b').src=r.base;
  $('tag_k').textContent=`${p.target} · β=${p.beta.toFixed(2)}${p.control?' · random':''}`;
  $('tag_b').textContent=(p.sealed&&p.target!=='spatial')?'sealed baseline':'untouched';
  const m=r.metrics;
  $('stats').innerHTML=st(m.tokens,'edited slots')+st(`${m.angle}° → ${m.angle_knob}°`,'mean angle to m̂')
   +st(m.cos.toFixed(3),'cosine to orig')+st(`${m.rank} → ${m.rank_knob}`,'effective rank')
-  +st(r.img_diff,'mean pixel Δ (0–255)');
+  +st(r.img_diff,'mean pixel Δ (0–255)')
+  +(p.target==='text'?'':st(m.blocks,'blocks edited'));
 }
 async function doSweep(kind){
  const r=await post('/sweep', {...params(), kind});
@@ -513,19 +611,25 @@ async function doSweep(kind){
   ).join('')}</div>`).join('');
 }
 $('beta').oninput=fan; $('alpha').oninput=fan;
-['beta','alpha','target','notes','stage','step_mode','sealed','flat','control','steps','size','seed'].forEach(i=>$(i).onchange=look);
+['beta','alpha','target','notes','stage','step_mode','sealed','flat','control','steps','size','seed','ctrl_seed'].forEach(i=>$(i).onchange=look);
+$('layer').oninput=()=>{chosen[layerKey()]=+$('layer').value;layers()};
+$('layer').onchange=look;
+['prompt','pan','seed','ctrl_seed'].forEach(i=>$(i).addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();look()}}));
 $('go').onclick=look;
 $('randseed').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);look()};
 $('reset').onclick=()=>{$('beta').value=100;$('notes').value=0;$('alpha').value=0;$('control').checked=false;$('flat').checked=false;fan();look()};
 $('sweep_beta').onclick=()=>doSweep('beta');
 $('sweep_notes').onclick=()=>doSweep('notes');
+$('sweep_layer').onclick=()=>doSweep('layer');
 fan(); look();
 </script></body></html>
 """
 
 
 def serve(lens, port=8768, open_browser=True):
-    page = HTML.encode('utf-8')
+    boot = dict(clip=lens.clip_layers, blocks={k: len(v) for k, v in lens.blocks.items()})
+    page = HTML.replace('/*BOOT*/null', json.dumps(boot)).encode('utf-8')
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -542,6 +646,9 @@ def serve(lens, port=8768, open_browser=True):
             self._send(200, page, 'text/html; charset=utf-8')
 
         def do_POST(self):
+            local = self.headers.get('Host', '').split(':')[0] in ('127.0.0.1', 'localhost')
+            if not local or self.headers.get('Content-Type') != 'application/json':
+                return self._send(403, b'no', 'text/plain')
             req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
             try:
                 with lens.lock:
@@ -551,6 +658,15 @@ def serve(lens, port=8768, open_browser=True):
                         img, m = lens.generate(**req)
                         out = dict(ok=True, knob=img_to_b64(img), base=img_to_b64(base),
                                    metrics=m, img_diff=pixel_diff(img, base))
+                    elif self.path == '/sweep' and req.get('kind') == 'layer':
+                        req.pop('kind')
+                        base = lens.base_image(req['prompt'], req['steps'], req['size'], req['seed'],
+                                               sealed=req['sealed'], target=req['target'])
+                        items = [dict(label=label, img=img_to_b64(im), cos=f'{m["cos"]:.2f}',
+                                      rank=f'{m["rank_knob"]:.1f}', diff=pixel_diff(im, base))
+                                 for label, im, m in lens.layer_sweep(req)]
+                        out = dict(ok=True, title=f'Layer sweep ({req["target"]}, β={req["beta"]})',
+                                   rows=[dict(name='random control' if req['control'] else 'knob', items=items)])
                     elif self.path == '/sweep':
                         kind = req.pop('kind', 'beta')
                         base = lens.base_image(req['prompt'], req['steps'], req['size'], req['seed'],
@@ -598,13 +714,28 @@ def cli_sweep(lens, a):
     os.makedirs(d, exist_ok=True)
     base = lens.base_image(a.prompt, a.steps, a.size, a.seed, sealed=a.sealed, target=a.target)
     rows_imgs, rows_lbls, log = [], [], []
-    if a.sweep == 'beta':
+    if a.sweep == 'layer':
+        for ctrl, tag in ((False, 'knob'), (True, 'rand')):
+            req = dict(prompt=a.prompt, target=a.target, beta=a.beta, notes=a.notes, stage=a.stage,
+                       step_mode=a.step_mode, sealed=a.sealed, flat=a.flat, control=ctrl, steps=a.steps,
+                       size=a.size, seed=a.seed, ctrl_seed=a.ctrl_seed)
+            imgs, lbls = [], []
+            for label, im, m in lens.layer_sweep(req):
+                diff = pixel_diff(im, base)
+                imgs.append(im)
+                lbls.append(f'{tag} {label} d={diff}')
+                log.append(dict(control=ctrl, layer=label, img_diff=diff, **m))
+                print(' ', lbls[-1], flush=True)
+            rows_imgs.append(imgs)
+            rows_lbls.append(lbls)
+    elif a.sweep == 'beta':
         for ctrl, tag in ((False, 'knob'), (True, 'rand')):
             imgs, lbls = [], []
             for b in SWEEP_BETAS:
                 im, m = lens.generate(a.prompt, target=a.target, beta=b, notes=a.notes, stage=a.stage,
                                       step_mode=a.step_mode, sealed=a.sealed, flat=a.flat, control=ctrl,
-                                      pan=a.pan, alpha=a.alpha, steps=a.steps, size=a.size, seed=a.seed)
+                                      pan=a.pan, alpha=a.alpha, steps=a.steps, size=a.size, seed=a.seed,
+                                      ctrl_seed=a.ctrl_seed, block=a.block, clip_layer=a.clip_layer)
                 diff = pixel_diff(im, base)
                 imgs.append(im)
                 lbls.append(f'{tag} b={b} cos={m["cos"]:.2f} r={m["rank_knob"]:.1f} d={diff}')
@@ -617,7 +748,8 @@ def cli_sweep(lens, a):
         for k in SWEEP_NOTES:
             im, m = lens.generate(a.prompt, target=a.target, beta=1.0 if k == 0 else 0.0, notes=k,
                                   stage=a.stage, step_mode=a.step_mode, sealed=a.sealed, flat=a.flat,
-                                  control=False, steps=a.steps, size=a.size, seed=a.seed)
+                                  control=False, steps=a.steps, size=a.size, seed=a.seed,
+                                  block=a.block, clip_layer=a.clip_layer)
             diff = pixel_diff(im, base)
             imgs.append(im)
             lbls.append(f'{"off" if k == 0 else f"{k} notes"} cos={m["cos"]:.2f} r={m["rank_knob"]:.1f} d={diff}')
@@ -639,7 +771,11 @@ def main():
     p.add_argument('--device')
     p.add_argument('--port', type=int, default=8768)
     p.add_argument('--no-open', action='store_true')
-    p.add_argument('--sweep', choices=['beta', 'notes'])
+    p.add_argument('--sweep', choices=['beta', 'notes', 'layer'])
+    p.add_argument('--beta', type=float, default=0.0, help='layer sweep: the setting tried at every layer')
+    p.add_argument('--block', type=int, default=0, help='spatial: one transformer block in the stage (0 = stage outputs)')
+    p.add_argument('--clip-layer', type=int, default=0, help='text: edit after this CLIP layer (0 = encoder output)')
+    p.add_argument('--ctrl-seed', type=int, default=7919, help='which random draw the control uses')
     p.add_argument('--prompt', default=DEFAULT_PROMPT)
     p.add_argument('--target', default='text', choices=['text', 'spatial', 'both'])
     p.add_argument('--stage', default='mid', choices=['down1', 'down2', 'mid', 'up0', 'up1', 'all'])

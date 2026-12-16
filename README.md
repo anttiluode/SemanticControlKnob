@@ -4,6 +4,8 @@
 
 One knob for how different a passage's tokens are from each other inside a frozen Qwen. The words never change.
 
+**Pictures:** [IMAGE.md](IMAGE.md): the same knob inside SDXL-Turbo (`img_knob.py`).
+
 **Paper:** [PAPER.md](PAPER.md) ([PDF](paper.pdf)): *One note and a choir*. Follows [Another](https://github.com/anttiluode/Another), the context lens.
 
 ```
