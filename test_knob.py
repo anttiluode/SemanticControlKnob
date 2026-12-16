@@ -137,6 +137,22 @@ class Model(unittest.TestCase):
             self.assertFalse(K.apart(self.q, it, 1, 1))
             self.assertTrue(K.apart(self.q, it, 1, 10_000))
 
+    def test_split_design(self):
+        for it in K.split_items():
+            start, ends = K.marks(self.q, it)
+            ids, (s0, s1) = self.q.prompt(it['text'], 'who?')
+            self.assertEqual(ends[-1], s1 - s0)                                  # the event closes the passage
+            self.assertEqual(ids[s0 + start:s1], self.q.enc(' ' + it['event']))
+            words = it['event'].split()
+            self.assertEqual([words[5], words[8]], [it['right'], it['wrong']])   # where split() expects the nouns
+
+    def test_cut_edit_touches_only_the_event(self):
+        x = torch.randn(12, 16) + 1
+        y = K.cut_edit(4, [8], 12)(x)
+        self.assertTrue(torch.equal(y[:4], x[:4]))
+        self.assertTrue(torch.allclose(y[4:8], K.contrast(x[4:8], 0)))
+        self.assertTrue(torch.allclose(y[8:], K.contrast(x[8:], 0)))
+
     def test_experiments_run(self):
         import argparse, shutil, tempfile
         old, K.HERE_RUNS = K.rundir, tempfile.mkdtemp()
@@ -145,7 +161,8 @@ class Model(unittest.TestCase):
             K.swap(self.q, argparse.Namespace(layers=[1], limit=2))
             K.order(self.q, argparse.Namespace(layers=[1]))
             K.notes(self.q, argparse.Namespace(layers=[1], limit=2))
-            K.beta(self.q, argparse.Namespace(layers=[1], limit=2))
+            K.beta(self.q, argparse.Namespace(layers=[1], limit=2, seeds=2))
+            K.split(self.q, argparse.Namespace(layers=[1], limit=2))
             r = self.q.look(self.A, 1, 0.5, sealed=True, control=True, max_new=3)
             self.assertIn('answer', r)
         finally:

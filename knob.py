@@ -15,7 +15,8 @@ beta = 0 is the context lens "zoom all", beta = 1 is Qwen untouched, beta > 1 sh
     python3.13 -u knob.py swap              who-did-what pairs: does one vector carry word order?
     python3.13 -u knob.py order             does the knot survive if it comes first?
     python3.13 -u knob.py notes             sealed: how many notes until who-did-what comes back?
-    python3.13 -u knob.py beta              sealed: who-did-what across the knob, with random control
+    python3.13 -u knob.py beta              sealed: who-did-what across the knob, random control over --seeds draws
+    python3.13 -u knob.py split             sealed: cut the event sentence in two; does it matter if the cut parts the nouns?
     add --dtype float32 for the small log-odds (bfloat16 rounds logits about as coarsely as the effect)
     python3.13 -m unittest -v test_knob
 """
@@ -155,7 +156,7 @@ class Qwen:
         x = self.states(text, layer, ask)
         return unit(x.mean(0)), x.norm(dim=-1).mean()
 
-    def edit(self, beta=1.0, window=0, control=False, note=None, flat=None):
+    def edit(self, beta=1.0, window=0, control=False, note=None, flat=None, seed=7919):
         """note: replace every token by this direction (another passage's note, say).
         flat: give every token this length instead of its own."""
         def f(x):
@@ -165,7 +166,7 @@ class Qwen:
                 y = x.norm(dim=-1, keepdim=True) * note.to(x.device, x.dtype).expand_as(x)
             if flat is not None:
                 y = unit(y) * flat.to(x.device, x.dtype)
-            return rotate_like(x, y) if control else y
+            return rotate_like(x, y, seed) if control else y
         neutral = note is None and flat is None and beta == 1
         return None if neutral else f
 
@@ -361,21 +362,106 @@ def notes(q, args):
 
 def beta(q, args):
     items, rows = pairs()[:args.limit or None], []
+    base = {}
     out = ['# who did what across the knob', ROLE_NOTE,
-           '| layer | beta | knob, event first | knob, event last | random, event first | random, event last |',
-           '|---|---|---|---|---|---|']
+           f'"random" turns each token as far as the knob does, in a random direction: {args.seeds} draws, '
+           'independent for every passage. "range" is the lowest and highest mean log-odds among the draws.',
+           '"up" = passages whose log-odds are higher than under beta 1.\n',
+           '| layer | beta | knob | knob up | random, mean of draws | random range | random up |',
+           '|---|---|---|---|---|---|---|']
     for layer in args.layers:
+        base = [odds(q, it, layer, None) for it in items]
         for b in ROLE_BETAS:
-            cells = []
-            for control in (False, True):
-                new = [dict(layer=layer, beta=b, control=control, place=it['place'], verb=it['verb'],
-                            right=it['right'], odds=odds(q, it, layer, q.edit(b, control=control)))
-                       for it in items]
-                rows += new
-                cells += [score([r['odds'] for r in new if r['place'] == p]) for p in ('early', 'late')]
-            out.append(f'| {layer} | {b} | ' + ' | '.join(cells) + ' |')
+            def run(control, draw):
+                got = []
+                for i, it in enumerate(items):
+                    o = base[i] if b == 1 else odds(q, it, layer, q.edit(b, control=control, seed=draw * 1009 + i))
+                    got.append(o)
+                    rows.append(dict(layer=layer, beta=b, control=control, draw=draw, item=i,
+                                     place=it['place'], verb=it['verb'], right=it['right'], odds=o))
+                return got
+            up = lambda v: sum(o > p for o, p in zip(v, base))
+            knob = run(False, 0)
+            rand = [run(True, d) for d in range(args.seeds)]
+            means = [sum(v) / len(v) for v in rand]
+            every = [o for v in rand for o in v]
+            out.append(f'| {layer} | {b} | {score(knob)} | {up(knob)}/{len(items)} | {score(every)} '
+                       f'| {min(means):+.2f} to {max(means):+.2f} | {sum(map(up, rand)) / args.seeds:.1f}/{len(items)} |')
             print(out[-1], flush=True)
     save(rundir('beta'), rows, '\n'.join(out) + '\n')
+
+
+# the event comes last, so no later passage token holds a clean copy of who did what
+LEAD, TAIL = 'Early that cold morning,', 'beside the old wall.'
+
+
+def split_items():
+    out = []
+    for verb, a, b in VERBS:
+        for frame, filler in enumerate((f'{BEFORE} {AFTER}', f'{AFTER} {BEFORE}')):
+            for x, y in ((a, b), (b, a)):
+                event = f'{LEAD} the {x} {verb} the {y} {TAIL}'
+                out.append(dict(verb=verb, frame=frame, filler=filler, event=event,
+                                text=f'{filler} {event}', right=x, wrong=y))
+    return out
+
+
+def marks(q, item):
+    """Token positions (inside the passage) where the event starts, and after each of its words."""
+    words, start = item['event'].split(), len(q.enc(item['filler']))
+    ends = [len(q.enc(f'{item["filler"]} ' + ' '.join(words[:i + 1]))) for i in range(len(words))]
+    return start, ends
+
+
+def cut_edit(start, cuts, stop):
+    """Zoom each stretch between consecutive cuts to its own mean; leave the rest of the passage alone."""
+    edges = [start, *cuts, stop]
+
+    def f(x):
+        y = x.clone()
+        for s, t in zip(edges, edges[1:]):
+            y[s:t] = contrast(x[s:t], 0)
+        return y
+    return f
+
+
+def split(q, args):
+    items, rows = split_items()[:args.limit or None], []
+    words = items[0]['event'].split()
+    first, second = len(LEAD.split()) + 1, len(LEAD.split()) + 4          # word index of each noun
+    out = ['# cut the event sentence into two notes: does it matter whether the cut parts the two nouns?', ROLE_NOTE,
+           f'Only the event sentence is edited. It comes last: "{LEAD} the A <verb> the B {TAIL}"\n',
+           '| layer | cut after | nouns | tokens left/right | correct (mean log-odds) |', '|---|---|---|---|---|']
+    for layer in args.layers:
+        # None = untouched, -1 = whole event as one note, i = cut after word i
+        for cut in [None, -1] + list(range(len(words) - 1)):
+            new, sizes = [], []
+            for it in items:
+                start, ends = marks(q, it)
+                stop = ends[-1]
+                if cut is None:
+                    edit = None
+                else:
+                    at = [] if cut < 0 else [ends[cut]]
+                    edit = cut_edit(start, at, stop)
+                    if at:
+                        sizes.append((at[0] - start, stop - at[0]))
+                new.append(dict(layer=layer, cut=cut, verb=it['verb'], frame=it['frame'], right=it['right'],
+                                odds=odds(q, it, layer, edit)))
+            rows += new
+            if cut is None:
+                label, nouns = 'no lens', '-'
+            elif cut < 0:
+                label, nouns = 'one note', 'together'
+            else:
+                w = words[cut]
+                label = 'the first noun' if cut == first else 'the second noun' if cut == second else \
+                    'the verb' if cut == first + 1 else f'"{w}" (word {cut + 1})'
+                nouns = '**apart**' if first <= cut < second else 'together'
+            size = '/'.join(f'{sum(c) / len(c):.1f}' for c in zip(*sizes)) if sizes else '-'
+            out.append(f'| {layer} | {label} | {nouns} | {size} | {score([r["odds"] for r in new])} |')
+            print(out[-1], flush=True)
+    save(rundir('split'), rows, '\n'.join(out) + '\n')
 
 
 # ------------------------------------------------------------------ page
@@ -435,12 +521,13 @@ def load(name, device=None, dtype=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('mode', nargs='?', default='serve', choices=['serve', 'sweep', 'swap', 'order', 'notes', 'beta'])
+    p.add_argument('mode', nargs='?', default='serve', choices=['serve', 'sweep', 'swap', 'order', 'notes', 'beta', 'split'])
     p.add_argument('--model', default='Qwen/Qwen3-1.7B')
     p.add_argument('--device')
     p.add_argument('--dtype', choices=['bfloat16', 'float32'], help='default: bfloat16 on cuda, float32 on cpu')
     p.add_argument('--layer', type=int, default=14)
-    p.add_argument('--layers', type=int, nargs='+', help='default: 2 7 11 14 19 24 (notes, beta: 7 11 14)')
+    p.add_argument('--layers', type=int, nargs='+', help='default: 2 7 11 14 19 24 (notes, beta, split: 7 11 14)')
+    p.add_argument('--seeds', type=int, default=5, help='beta: number of random-control draws')
     p.add_argument('--window', type=int, default=0)
     p.add_argument('--text', default=os.path.join(HERE, 'sample.txt'))
     p.add_argument('--max-new', type=int, default=90)
@@ -448,7 +535,7 @@ def main():
     p.add_argument('--port', type=int, default=8767)
     p.add_argument('--no-open', action='store_true')
     args = p.parse_args()
-    args.layers = args.layers or ([7, 11, 14] if args.mode in ('notes', 'beta') else [2, 7, 11, 14, 19, 24])
+    args.layers = args.layers or ([7, 11, 14] if args.mode in ('notes', 'beta', 'split') else [2, 7, 11, 14, 19, 24])
     q = load(args.model, args.device, args.dtype)
     global DTYPE
     DTYPE = str(q.model.dtype)
@@ -456,7 +543,7 @@ def main():
     if args.mode == 'serve':
         serve(q, args.port, not args.no_open)
     else:
-        {'sweep': sweep, 'swap': swap, 'order': order, 'notes': notes, 'beta': beta}[args.mode](q, args)
+        {'sweep': sweep, 'swap': swap, 'order': order, 'notes': notes, 'beta': beta, 'split': split}[args.mode](q, args)
 
 
 if __name__ == '__main__':

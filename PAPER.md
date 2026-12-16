@@ -6,7 +6,7 @@ date: "16 December 2026"
 
 ## Abstract
 
-A *context lens* edits the hidden states of a passage at one layer of a frozen language model (Qwen3-1.7B) and lets the model retell the passage. At its strongest setting every passage token is turned to one shared direction, and the model still tells a fluent story about the same setting while names, objects and relations disappear. This note sets down the mathematics of that collapse, separates what follows from the code from what is only a hypothesis, and defines a continuous **contrast knob** and a **sealed** mode that make the hypotheses testable. The first observations came from one passage and a handful of runs. The sealed tests were then run on Qwen. With the clean passage sealed off, a lens at layers 7 and 11 leaves Qwen at chance on who did what, although the sealed model without the lens answers 96 to 100 percent correctly. The detail that seemed to return at layer 19 in the open lens came through the clean copy. The single note is not entirely empty: it carries a trace of the role order of roughly 0.1 log-odds, against about 20 for the clean passage.
+A *context lens* edits the hidden states of a passage at one layer of a frozen language model (Qwen3-1.7B) while the words stay the same. At its strongest setting every passage token is turned to one shared direction, and the model still tells a fluent story about the same setting while names, objects and relations disappear. This note sets down the mathematics of that collapse, separates what follows from the code from what is only a hypothesis, and defines a continuous **contrast knob** and a **sealed** mode that closes the routes around the edit. On who did what, sealed at layers 7 and 11, one shared direction leaves Qwen at chance, although a turn of the same size in random directions leaves it at 94 to 100 percent: what carries the roles is the differences between tokens. Cutting the passage into more separately collapsed pieces brings the answer back, mostly between 8 and 16 pieces, which is also where the two nouns come apart, so the two causes are not yet separated. Sharpening raises the margin at layer 14, but so does a large random turn. The detail that seemed to return at layer 19 in the open lens came through the clean copy.
 
 ## 1. How we got here
 
@@ -123,57 +123,89 @@ All are in this repository (`knob.py`).
 3. **Knot first (`order`).** The same four sentences with the knot sentence at the start or the end. If order in the passage matters, the first survives the collapse better. (The run reported below used an earlier pair that also differed in wording.)
 4. **Knob sweep (`sweep`).** $\beta$ from 0 to 4 with the random control. Whether $\beta > 1$ sharpens anything, or only damages, is unknown.
 
-5. **How many notes (`notes`).** Cut the passage into $k$ contiguous groups, each collapsed to its own mean, sealed. $k = 1$ is zoom all and one note per token is the untouched model. Where does who-did-what return, and does it need the two nouns to fall in different notes? *Not yet run.*
-6. **Knob on roles (`beta`).** The who-did-what score at $\beta$ from 0 to 3, sealed, with the random control. *Not yet run.*
+5. **How many notes (`notes`).** Cut the passage into $k$ contiguous groups, each collapsed to its own mean, sealed. $k = 1$ is zoom all and one note per token is the untouched model. Where does who-did-what return?
+6. **Knob on roles (`beta`).** The who-did-what score at $\beta$ from 0 to 3, sealed, with the random control.
+7. **One cut (`split`).** Edit only the event sentence, placed last: collapse it into two notes and move the single cut word by word. The cut either parts the two nouns or leaves them together. If parting them is what matters, the score steps up exactly there. *Not yet run.*
 
-A linear probe on $\hat m$ would show only that something is decodable by an outside reader. The swap inside the model asks whether Qwen itself uses it.
+A linear probe on $\hat m$ would show only that something is decodable by an outside reader. These tests ask whether Qwen itself uses it.
 
 ## 7. Results on Qwen (16 December 2026)
 
-Qwen3-1.7B, bfloat16, greedy decoding. Raw files are in `runs/`.
+Qwen3-1.7B, greedy decoding. The role and knot numbers are from float32 runs; the retellings of 7.5 are from bfloat16. Raw files are in `runs/`. The clean model prefers the true doer on every passage, by about 20 log-odds.
 
-### 7.1 Who did what
+### 7.1 One note
 
 Share of 24 passages per cell in which Qwen prefers the true doer; chance is 0.50. Each cell reads *event first / event last*.
 
 | lens layer | sealed, no lens | note, open | note, sealed |
 |---|---|---|---|
 | 2 | 1.00 / 1.00 | 0.50 / 0.50 | 0.50 / 0.50 |
-| 7 | 0.96 / 1.00 | 0.50 / 0.50 | 0.50 / 0.50 |
-| 11 | 0.96 / 0.96 | 0.54 / 0.50 | 0.50 / 0.50 |
-| 14 | 0.79 / 0.83 | 0.58 / 0.50 | 0.50 / 0.50 |
+| 7 | 0.96 / 1.00 | 0.50 / 0.50 | 0.50 / 0.54 |
+| 11 | 0.96 / 0.96 | 0.54 / 0.46 | 0.50 / 0.54 |
+| 14 | 0.79 / 0.83 | 0.58 / 0.54 | 0.50 / 0.50 |
 | 19 | 0.38 / 0.75 | 0.92 / 0.92 | 0.50 / 0.50 |
 | 24 | 0.50 / 0.71 | 1.00 / 1.00 | 0.54 / 0.50 |
-
-The clean model scores 1.00, with a mean margin of about 20 log-odds.
 
 - **Layers 7 and 11 are the clean test.** The sealed model can still answer from the passage, and cannot answer from the note.
 - **Layers 19 and 24 show the leak.** The same note gives 0.92 to 1.00 open and chance sealed. The question tokens had read the clean passage below the lens.
 - **The sealed baseline fails at depth.** From layer 19 up, too few layers remain above the seal to say who did what, even without a lens, so these rows say nothing about what a late note holds. The migration hypothesis is therefore not tested.
 
-**A faint trace.** Averaging the two role orders of a pair cancels what Qwen expects of the nouns. With token lengths made equal, the sealed note then leans toward the true doer by 0.07 to 0.21 log-odds at layers 7 to 24, and by about zero at layer 2. Counted per verb, the lean is positive for 10, 9, 11, 12 and 12 of 12 verbs at layers 7, 11, 14, 19 and 24. The layers reuse the same verbs, so these are not independent replications, and bfloat16 rounds logits in steps about as large as the effect. It should be measured again in float32. It is far too small to change an answer.
+**A faint trace.** Averaging the two role orders of a pair cancels what Qwen expects of the nouns. With token lengths made equal, the sealed note then leans toward the true doer by 0.09 to 0.14 log-odds at layers 7 to 24, and by 0.01 at layer 2. The lean is positive for 10, 12, 11, 12 and 11 of 12 verbs at layers 7, 11, 14, 19 and 24. It survived the move from bfloat16 to float32. The layers reuse the same verbs, so these are not independent replications, and it is far too small to change an answer. Giving a passage its partner's note reverses its sign, which by section 3.3 is close to the same measurement read backwards.
 
-Giving a passage its partner's note reverses the sign of the lean, nearly exactly. By the statement of section 3.3 this is close to the same measurement read backwards, and is not a second witness.
+### 7.2 Many notes
 
-### 7.2 The knot, first or last
+Sealed, 48 passages per cell: share correct (mean log-odds).
 
-Under sealed zoom all, the model prefers "swim" to "tie a knot" at every layer tried, for both passages (log-odds $-1$ to $-13$). Without the lens the sealed model strongly prefers the knot. The position of the knot made no difference that would support section 3.5. The two passages in this run differed in wording as well as order; the code now uses identical sentences.
+| notes | layer 7 | layer 11 | layer 14 | nouns |
+|---|---|---|---|---|
+| 1 | 0.52 (+0.09) | 0.52 (+0.12) | 0.50 (+0.13) | together |
+| 2 | 0.52 (+0.22) | 0.52 (+0.20) | 0.54 (+0.21) | together |
+| 4 | 0.54 (+0.44) | 0.52 (+0.51) | 0.56 (+0.59) | together |
+| 8 | 0.56 (+2.22) | 0.54 (+1.72) | 0.54 (+1.30) | together |
+| 16 | 0.92 (+12.57) | 0.90 (+12.76) | 0.77 (+4.78) | apart |
+| 32 | 0.98 (+23.49) | 0.92 (+13.54) | 0.71 (+2.89) | apart |
+| no lens | 0.98 (+21.95) | 0.96 (+15.64) | 0.81 (+4.06) | - |
 
-### 7.3 Retellings and the knob
+The margin grows while the two nouns still share a note, and jumps between 8 and 16. At that step the notes get shorter and the nouns come apart together, for every passage, so this run cannot say which of the two does it. Test 7 is built to separate them.
+
+### 7.3 The knob on roles, and the random control
+
+Sealed, 48 passages per cell. "Random" turns each token as far as the knob does, in a random direction (one draw in this run).
+
+| $\beta$ | layer 7 knob | layer 7 random | layer 11 knob | layer 11 random | layer 14 knob | layer 14 random |
+|---|---|---|---|---|---|---|
+| 0 | 0.52 (+0.1) | 0.94 (+8.9) | 0.52 (+0.1) | 1.00 (+11.2) | 0.50 (+0.1) | 0.94 (+5.5) |
+| 0.25 | 0.85 (+3.2) | 0.96 (+16.9) | 0.85 (+3.1) | 1.00 (+12.8) | 0.79 (+2.4) | 0.83 (+4.2) |
+| 0.5 | 1.00 (+18.5) | 0.98 (+21.1) | 1.00 (+10.3) | 1.00 (+15.0) | 0.83 (+2.8) | 0.83 (+3.8) |
+| 1 | 0.98 (+21.9) | 0.98 (+21.9) | 0.96 (+15.6) | 0.96 (+15.6) | 0.81 (+4.1) | 0.81 (+4.1) |
+| 1.5 | 0.98 (+19.4) | 0.98 (+21.9) | 0.88 (+9.0) | 0.96 (+15.8) | 0.85 (+5.2) | 0.79 (+3.8) |
+| 2 | 0.96 (+16.7) | 0.98 (+21.5) | 0.69 (+3.5) | 0.98 (+14.8) | 0.85 (+5.6) | 0.83 (+3.7) |
+| 3 | 0.92 (+8.1) | 0.98 (+20.2) | 0.60 (+1.5) | 1.00 (+12.6) | 0.85 (+5.1) | 0.83 (+3.8) |
+
+- **The direction of the turn matters.** At $\beta = 0$ the knob leaves chance, while the same angle in random directions leaves 0.94 to 1.00. Removing the differences destroys the roles; disturbing them by as much does not.
+- **Layers 7 and 11: sharpening hurts.** At $\beta = 0.5$ one or two more passages come out right, but the mean margin is lower than at $\beta = 1$.
+- **Layer 14: sharpening raises the margin**, by 1.56 at $\beta = 2$, on 40 of 48 passages and for all 12 verbs, with two answers corrected and none broken. A random turn of the same size lowers it by 0.33.
+- **But the gain is not special to sharpening.** At layer 14 the large random turn of the $\beta = 0$ row raises the margin by 1.41 and gets more passages right than $\beta = 2$ does. The sealed model is a weak reader at this depth, and why either edit helps it is not known. The code now takes several random draws.
+
+### 7.4 The knot, first or last
+
+With identical sentences in both orders, sealed zoom all prefers "swim" to "tie a knot" at every layer tried, for both passages (log-odds $-0.9$ to $-11.7$), while the sealed model without the lens strongly prefers the knot. The position of the knot made no difference that would support section 3.5.
+
+### 7.5 Retellings
 
 - Layer 14, open: the story survives from $\beta = 0.5$ upward.
-- Layer 14, sealed: at $\beta = 0$ a calm beach and an unnamed person; at $\beta = 1$ Old Marta, the pier and the net, with the grandson and the knot already gone. So sealing alone costs detail. The random control keeps Old Marta at $\beta$ from 0.1 to 4, including where it turns tokens as far as the knob does.
+- Layer 14, sealed: at $\beta = 0$ a calm beach and an unnamed person; at $\beta = 1$ Old Marta, the pier and the net, with the grandson and the knot already gone. So sealing alone costs detail. The random control keeps Old Marta at $\beta$ from 0.1 to 4.
 - Layer 19, sealed: the sea itself is lost at $\beta = 1$. "A day at sea" appears once at $\beta = 1.5$, and at $\beta = 2$ it is a day at the beach with a towel and sunscreen.
 
-These are single greedy sentences judged by eye. They suggest that the direction of the knob matters more than the size of the turn. They do not show that $\beta > 1$ sharpens anything.
+These are single greedy sentences judged by eye and carry little weight beside 7.3.
 
-### 7.4 What became of the hypotheses
+### 7.6 What became of the hypotheses
 
-At layers 7 and 11, one note does not let Qwen say who did what: what matters for that is in the differences the zoom removes, or at least is not readable from their mean. The note keeps something of the setting. The bet that it keeps what happened early is not supported so far. Whether a late enough mean could carry roles is open, because sealing at depth removes the reader along with the leak.
+"Attention lives on differences" is supported for roles at layers 7 and 11: the differences the zoom removes carry who did what. It is not the whole story, since one note keeps a faint trace and eight notes a larger one. The bet that the note keeps what happened early is not supported. Whether a late enough mean could carry roles is open, because sealing at depth removes the reader along with the leak.
 
 ## 8. Limits
 
-One model and greedy decoding. The role test uses 12 verbs in one kind of short passage with a fixed question form; the retellings use one passage and are judged by eye. The layer sweep of section 4 is from a single recording. Sealing removes attention routes the model was trained with, so sealed behaviour must be compared with the sealed baseline, never with the clean model alone. Editing states at one layer and reading the effect is activation patching, and adding a direction is activation steering; both are well known. We have not seen this continuous, training-free contrast control described elsewhere, but we have not searched thoroughly and claim no priority.
+One model and greedy decoding. The role test uses 12 verbs in one kind of short passage with a fixed question form, so the 48 passages are not 48 independent cases; the random control in 7.3 is a single draw; the knob values that did best were picked from the same data; the retellings use one passage and are judged by eye. The layer sweep of section 4 is from a single recording. Sealing removes attention routes the model was trained with, so sealed behaviour must be compared with the sealed baseline, never with the clean model alone. Editing states at one layer and reading the effect is activation patching, and adding a direction is activation steering; both are well known. We have not seen this continuous, training-free contrast control described elsewhere, but we have not searched thoroughly and claim no priority.
 
 ## Related work
 

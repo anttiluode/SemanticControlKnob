@@ -32,6 +32,7 @@ python3.13 -u knob.py sweep --layer 19
 python3.13 -u knob.py notes --dtype float32
 python3.13 -u knob.py beta --dtype float32
 python3.13 -u knob.py swap --dtype float32
+python3.13 -u knob.py split --dtype float32
 python3.13 -m unittest -v test_knob
 ```
 
@@ -41,28 +42,28 @@ python3.13 -m unittest -v test_knob
 | `swap` | can one vector tell "the dog chased the cat" from "the cat chased the dog", and does Qwen use it? |
 | `sweep` | what each beta retells, open and sealed, knob and random control |
 | `notes` | sealed: cut the passage into 1, 2, 4 ... notes; when does who-did-what come back? |
-| `beta` | sealed: the who-did-what score from beta 0 to 3, with random control |
+| `beta` | sealed: the who-did-what score from beta 0 to 3, random control over 5 draws |
+| `split` | sealed: cut the event sentence into two notes; does it matter whether the cut parts the two nouns? |
 
 Each writes `runs/<time>-<name>/report.md` and `results.json`. Push them and they can be read.
 
-## Results so far (Qwen3-1.7B)
+## Results so far (Qwen3-1.7B, sealed, float32)
 
-Who did what, share correct (chance 0.50), *event first / event last*:
+Who did what, 48 passages, share correct (chance 0.50):
 
-| lens layer | sealed, no lens | one note, open | one note, sealed |
-|---|---|---|---|
-| 7 | 0.96 / 1.00 | 0.50 / 0.50 | 0.50 / 0.50 |
-| 11 | 0.96 / 0.96 | 0.54 / 0.50 | 0.50 / 0.50 |
-| 19 | 0.38 / 0.75 | 0.92 / 0.92 | 0.50 / 0.50 |
+| lens layer | no lens | one note | same size turn, random direction | 8 notes | 16 notes |
+|---|---|---|---|---|---|
+| 7 | 0.98 | 0.52 | 0.94 | 0.56 | 0.92 |
+| 11 | 0.96 | 0.52 | 1.00 | 0.54 | 0.90 |
+| 14 | 0.81 | 0.50 | 0.94 | 0.54 | 0.77 |
 
-- At layers 7 and 11, one note cannot say who did what, although the sealed model itself can.
+- One note cannot say who did what, although an equally large random turn of the tokens can. The roles are in the differences.
+- The jump from 8 to 16 notes is also where the two nouns come apart. `split` is built to tell those apart and has not been run.
+- Sharpening (beta 2) raises the margin at layer 14 and lowers it at 7 and 11. A large random turn raises it at layer 14 too.
 - The layer-19 recovery in the open lens came through the clean passage below the lens.
-- From layer 19 up, the sealed model mostly fails even without a lens, so late notes are not tested.
-- The note keeps a faint trace of role order (about 0.1 log-odds against 20 clean), to be remeasured in float32.
+- The single note keeps a faint trace of role order (about 0.1 log-odds against 20 clean).
 
-`notes` and `beta` have not been run on Qwen yet. The `order` run in `runs/` used the earlier knot passages, which differed in wording; run it again for the matched pair. Details in [PAPER.md](PAPER.md), section 7.
-
-As a check, `notes` with 1 note should reproduce the "sealed note" rows of `swap`.
+Details in [PAPER.md](PAPER.md), section 7.
 
 Passages for the page and the commands must fit in one context; there is no chunking and no cache, so very long texts are slow.
 
