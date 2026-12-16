@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrast knob</title>
+<style>
+:root{--bg:#fbfaf8;--card:#fff;--fg:#1d1f22;--mut:#6c7178;--line:#dedad3;--acc:#c2491d}
+@media(prefers-color-scheme:dark){:root{--bg:#121315;--card:#1a1c1f;--fg:#e7e5e1;--mut:#9a9fa6;--line:#2d3035;--acc:#ff8a5c}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+textarea,input[type=text],select{width:100%;box-sizing:border-box;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label{display:block;margin:8px 0 2px;color:var(--mut)}
+.mut{color:var(--mut)}
+svg{display:block;margin:auto;max-width:260px;width:100%}
+</style>
+<h2>Semantic contrast knob</h2>
+<div class="mut">The words stay. The knob changes how different the passage's tokens are from each other inside Qwen.</div>
+<div class="card">
+ <label>passage</label><textarea id="text" rows="6"></textarea>
+ <label>question</label><input type="text" id="ask">
+ <label>contrast β: <b id="o_beta"></b></label><input type="range" id="beta" min="0" max="400" value="100">
+ <svg id="fan" viewBox="0 0 220 130" aria-label="token directions around the shared direction"></svg>
+ <label>layer: <b id="o_layer"></b></label><input type="range" id="layer" min="0" value="14">
+ <label>window</label><select id="window"><option value="0">whole passage</option><option>2</option><option>4</option><option>8</option><option>16</option></select>
+ <label><input type="checkbox" id="sealed"> sealed: question and answer read the passage only above the lens</label>
+ <label><input type="checkbox" id="control"> random control (same angle per token, random direction)</label>
+</div>
+<div class="card"><b>Through the knob</b><div id="knob"></div><div class="mut" id="stats"></div></div>
+<div class="card"><b class="mut">Untouched Qwen</b><div id="base" class="mut"></div></div>
+<script>
+/*BOOT*/
+const $=id=>document.getElementById(id);
+$('text').value=BOOT.sample;$('ask').value=BOOT.ask;$('layer').max=BOOT.layers-1;
+function fan(){
+  const b=$('beta').value/100;
+  $('o_beta').textContent=b.toFixed(2)+(b===0?' (collapsed)':b===1?' (original)':'');
+  $('o_layer').textContent=$('layer').value;
+  $('fan').innerHTML=[-28,-17,-6,7,18,31].map(d=>{const a=Math.atan(b*Math.tan(d*Math.PI/180));
+    return `<line x1="20" y1="65" x2="${20+170*Math.cos(a)}" y2="${65+170*Math.sin(a)*0.65}" stroke="var(--acc)" stroke-width="2" opacity=".7"/>`}).join('')
+    +'<line x1="20" y1="65" x2="208" y2="65" stroke="var(--mut)" stroke-dasharray="5 4"/>';
+}
+let busy=false,again=false;
+async function look(){
+  fan();
+  if(busy){again=true;return}
+  busy=true;$('knob').textContent='…';$('stats').textContent='';
+  try{
+    const r=await fetch('/look',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      text:$('text').value,ask:$('ask').value,beta:$('beta').value/100,layer:+$('layer').value,window:+$('window').value,
+      sealed:$('sealed').checked,control:$('control').checked})});
+    if(!r.ok)throw new Error(await r.text());
+    const d=await r.json(),k=d.knob;
+    $('knob').textContent=k.answer;$('base').textContent=d.base.answer;
+    $('stats').textContent=`${k.tokens} tokens · mean angle to the shared direction ${k.angle.toFixed(1)}° → ${k.angle_knob.toFixed(1)}° · cosine to original ${k.cos.toFixed(3)}`;
+  }catch(e){$('knob').textContent='error: '+e.message}
+  busy=false;if(again){again=false;look()}
+}
+['beta','layer'].forEach(i=>{$(i).oninput=fan;$(i).onchange=look});
+['window','sealed','control','text','ask'].forEach(i=>$(i).onchange=look);
+look();
+</script>
