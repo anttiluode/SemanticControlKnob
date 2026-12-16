@@ -1,5 +1,7 @@
 # SemanticControlKnob
 
+Video of me using it: https://youtube.com/live/Qd-BHyasUSY 
+
 Can make things like this: 
 
 ![gif](download.gif)
