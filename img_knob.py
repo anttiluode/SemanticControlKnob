@@ -422,6 +422,102 @@ def make_sheet(rows_imgs, labels, cell=320):
     return sheet
 
 
+# ------------------------------------------------------------------ animation
+def anim_requests(lens, req, what, start, end, frames):
+    """One generate() request per frame, with one setting moving from start to end."""
+    frames = max(2, min(int(frames), 600))
+    if what == 'beta':
+        key = 'beta'
+    elif what == 'alpha':
+        if not req.get('pan', '').strip():
+            raise ValueError('animating the pan needs a "pan toward" prompt')
+        key = 'alpha'
+    elif what == 'layer':
+        if req.get('target', 'text') == 'text':
+            key, top = 'clip_layer', lens.clip_layers
+        else:
+            key, top = 'block', len(lens.blocks[req['stage']])
+        start, end = min(max(1, start), top), min(max(1, end), top)
+    else:
+        raise ValueError(f'cannot animate {what!r}')
+    out = []
+    for i in range(frames):
+        v = start + (end - start) * i / (frames - 1)
+        out.append(dict(req, **{key: round(v) if what == 'layer' else round(float(v), 4)}))
+    return out
+
+
+def render_frames(lens, reqs):
+    """Yield one image per request. Identical neighbours are rendered once."""
+    if hasattr(lens, 'frames'):
+        yield from lens.frames(reqs)
+        return
+    last = None
+    for r in reqs:
+        if last is None or r != last[0]:
+            last = (r, lens.generate(**r)[0])
+        yield last[1]
+
+
+def write_animation(folder, images, fps=12, loop=True):
+    """GIF always; MP4 too if imageio with ffmpeg is installed. loop = there and back again."""
+    seq = images + images[-2:0:-1] if loop else images
+    gif = os.path.join(folder, 'anim.gif')
+    seq[0].save(gif, save_all=True, append_images=seq[1:], duration=int(round(1000 / fps)), loop=0)
+    paths = [gif]
+    try:
+        import imageio.v2 as imageio
+        mp4 = os.path.join(folder, 'anim.mp4')
+        with imageio.get_writer(mp4, fps=fps, codec='libx264', quality=8) as w:
+            for im in seq:
+                w.append_data(np.asarray(im.convert('RGB')))
+        paths.append(mp4)
+    except Exception as e:      # no imageio or no ffmpeg: the GIF and the PNG frames are still there
+        print(f'No MP4 ({type(e).__name__}: {e}). For MP4: pip install imageio imageio-ffmpeg')
+    return paths
+
+
+class Animation:
+    """Renders in a background thread so the page can watch and stop it."""
+
+    def __init__(self, lens, reqs, fps, loop, note):
+        self.folder = os.path.join(HERE, 'runs', time.strftime('%Y%m%d-%H%M%S-') + 'anim')
+        os.makedirs(self.folder, exist_ok=True)
+        with open(os.path.join(self.folder, 'settings.json'), 'w', encoding='utf-8') as f:
+            json.dump(note, f, indent=1)
+        self.total, self.images, self.files, self.error = len(reqs), [], [], None
+        self.stop, self.running, self.began = False, True, time.time()
+        self.thread = threading.Thread(target=self._run, args=(lens, reqs, fps, loop), daemon=True)
+        self.thread.start()
+
+    def _run(self, lens, reqs, fps, loop):
+        try:
+            with lens.lock:
+                for img in render_frames(lens, reqs):
+                    img.save(os.path.join(self.folder, f'frame_{len(self.images):04d}.png'))
+                    self.images.append(img)
+                    if self.stop:
+                        break
+            if len(self.images) > 1:
+                self.files = write_animation(self.folder, self.images, fps, loop)
+        except Exception as e:
+            self.error = f'{type(e).__name__}: {e}'
+        finally:
+            self.running = False
+
+    def status(self, have=-1):
+        n = len(self.images)
+        out = dict(ok=True, done=n, total=self.total, running=self.running, error=self.error,
+                   seconds=round(time.time() - self.began), folder=self.folder)
+        if n and n != have:
+            out['frame'] = img_to_b64(self.images[n - 1])
+        if not self.running and self.files:
+            with open(self.files[0], 'rb') as f:
+                out['gif'] = 'data:image/gif;base64,' + base64.b64encode(f.read()).decode('ascii')
+            out['files'] = [os.path.basename(p) for p in self.files]
+        return out
+
+
 # ------------------------------------------------------------------ embedded web UI
 HTML = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -542,6 +638,20 @@ svg{display:block;margin:6px auto;max-width:240px;width:100%}
   <div class="stats" id="stats"></div>
  </div>
 
+ <div class="card"><h3>Animate <span style="text-transform:none">(the settings on the left, with one of them moving)</span></h3>
+  <div class="row">
+   <div><label>what moves</label><select id="a_what"><option value="beta">contrast β</option><option value="layer">layer</option><option value="alpha">pan α</option></select></div>
+   <div><label>from</label><input type="number" id="a_from" value="0.6" step="0.05"></div>
+   <div><label>to</label><input type="number" id="a_to" value="1.8" step="0.05"></div>
+   <div><label>frames</label><input type="number" id="a_frames" value="24" min="2" max="600"></div>
+   <div><label>fps</label><input type="number" id="a_fps" value="12" min="1" max="60"></div>
+  </div>
+  <label><input type="checkbox" id="a_loop" checked> there and back (no extra renders)</label>
+  <div class="row"><button class="primary" id="a_go">Animate</button><button id="a_stop" disabled>Stop and save</button></div>
+  <div class="mut" id="a_status" style="margin-top:8px"></div>
+  <img id="a_view" style="display:none;width:100%;max-width:768px;margin-top:8px;border-radius:8px">
+ </div>
+
  <div class="card" id="sweep_card" hidden>
   <h3 id="sweep_title">Sweep</h3>
   <div id="sweep_out"></div>
@@ -580,7 +690,7 @@ const params=()=>({
  steps:+$('steps').value, size:+$('size').value, seed:+$('seed').value
 });
 async function post(path,body){
- document.body.classList.add('busy');$('err').textContent='';
+ if(path!=='/status'){document.body.classList.add('busy');$('err').textContent=''}
  try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json();if(!j.ok)throw new Error(j.error);return j;}
  catch(e){$('err').textContent=e.message;throw e;}
@@ -620,6 +730,30 @@ $('layer').onchange=look;
 $('go').onclick=look;
 $('randseed').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);look()};
 $('reset').onclick=()=>{$('beta').value=100;$('notes').value=0;$('alpha').value=0;$('control').checked=false;$('flat').checked=false;fan();look()};
+let have=-1;
+function animButtons(on){$('a_go').disabled=on;$('a_stop').disabled=!on;
+ ['go','sweep_beta','sweep_notes','sweep_layer'].forEach(i=>$(i).disabled=on)}
+async function poll(){
+ const r=await post('/status',{have});
+ have=r.done;
+ if(r.frame){$('a_view').src=r.frame;$('a_view').style.display='block'}
+ $('a_status').textContent=`${r.done}/${r.total} frames · ${r.seconds}s`+(r.running?'':` · saved ${(r.files||[]).join(', ')} and PNG frames in ${r.folder}`)+(r.error?` · ${r.error}`:'');
+ if(r.running){setTimeout(poll,1000);return}
+ if(r.gif)$('a_view').src=r.gif;
+ animButtons(false);
+}
+$('a_go').onclick=async()=>{
+ have=-1;animButtons(true);$('a_status').textContent='starting…';
+ try{await post('/animate',{params:params(),what:$('a_what').value,from:+$('a_from').value,to:+$('a_to').value,
+  frames:+$('a_frames').value,fps:+$('a_fps').value,loop:$('a_loop').checked})}
+ catch(e){animButtons(false);$('a_status').textContent='';return}
+ poll();
+};
+$('a_stop').onclick=()=>post('/stop',{});
+$('a_what').onchange=()=>{const w=$('a_what').value;
+ const n=layerKey()==='clip'?BOOT.clip:BOOT.blocks[$('stage').value];
+ [$('a_from').value,$('a_to').value,$('a_frames').value]=w==='beta'?[0.6,1.8,24]:w==='alpha'?[0,1,24]:[1,n,n];
+ $('a_from').step=$('a_to').step=w==='layer'?1:0.05};
 $('sweep_beta').onclick=()=>doSweep('beta');
 $('sweep_notes').onclick=()=>doSweep('notes');
 $('sweep_layer').onclick=()=>doSweep('layer');
@@ -635,6 +769,8 @@ def serve(lens, port=8768, open_browser=True):
         html = html.replace(old, new)
     page = html.replace('/*BOOT*/null', json.dumps(boot)).encode('utf-8')
     name = getattr(lens, 'name', 'SDXL-Turbo')
+
+    anim = [None]
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -655,6 +791,25 @@ def serve(lens, port=8768, open_browser=True):
             if not local or self.headers.get('Content-Type') != 'application/json':
                 return self._send(403, b'no', 'text/plain')
             req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
+            now = anim[0]
+            busy = now is not None and now.running
+            if self.path in ('/animate', '/status', '/stop') or busy:
+                try:
+                    if self.path == '/status' and now is not None:
+                        out = now.status(req.get('have', -1))
+                    elif self.path == '/stop' and now is not None:
+                        now.stop = True
+                        out = dict(ok=True)
+                    elif self.path == '/animate' and not busy:
+                        reqs = anim_requests(lens, req['params'], req['what'], req['from'], req['to'], req['frames'])
+                        anim[0] = Animation(lens, reqs, max(1, min(float(req['fps']), 60)), bool(req['loop']),
+                                            dict(req, model=getattr(lens, 'name', 'SDXL-Turbo')))
+                        out = dict(ok=True)
+                    else:
+                        out = dict(ok=False, error='an animation is running: stop it first' if busy else 'no animation')
+                except Exception as e:
+                    out = dict(ok=False, error=f'{type(e).__name__}: {e}')
+                return self._send(200, json.dumps(out).encode('utf-8'), 'application/json')
             try:
                 with lens.lock:
                     if self.path == '/look':

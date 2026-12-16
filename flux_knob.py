@@ -281,13 +281,15 @@ class KleinLens:
     @torch.no_grad()
     def generate(self, prompt, target='text', beta=1.0, notes=0, stage='double', step_mode='all',
                  sealed=False, flat=False, control=False, pan='', alpha=0.0,
-                 steps=4, size=768, seed=42, ctrl_seed=7919, block=0, clip_layer=0):
+                 steps=4, size=768, seed=42, ctrl_seed=7919, block=0, clip_layer=0, prepared=None):
         text = target in ('text', 'both')
         spatial = target in ('spatial', 'both')
         pan_means = (self.spatial_means(pan.strip(), stage, steps, size, seed, block)
                      if spatial and pan.strip() and alpha != 0.0 else None)
-        embeds, x, y = self.condition(prompt, beta, notes, sealed and text, flat, control,
+        if prepared is None:
+            prepared = self.condition(prompt, beta, notes, sealed and text, flat, control,
                                       pan if text else '', alpha, clip_layer, ctrl_seed, turn=text)
+        embeds, x, y = (t.to(self.device) for t in prepared)
         stat = [x, y] if text else [None, None]
         hooks, edited = [], set()
         if spatial:
@@ -317,6 +319,24 @@ class KleinLens:
                 else dict(tokens=0, angle=0, angle_knob=0, cos=1, rank=0, rank_knob=0))
         info['blocks'] = len(edited)
         return img, info
+
+    def frames(self, reqs):
+        """For animations: every encoder pass first, then every transformer pass (one swap, not one per frame)."""
+        ready = []
+        for r in reqs:
+            full = dict(beta=1.0, notes=0, sealed=False, flat=False, control=False, pan='', alpha=0.0,
+                        clip_layer=0, ctrl_seed=7919, target='text')
+            full.update(r)
+            text = full['target'] in ('text', 'both')
+            cond = self.condition(full['prompt'], full['beta'], full['notes'], full['sealed'] and text,
+                                  full['flat'], full['control'], full['pan'] if text else '', full['alpha'],
+                                  full['clip_layer'], full['ctrl_seed'], turn=text)
+            ready.append(tuple(t.cpu() for t in cond))
+        last = None
+        for r, cond in zip(reqs, ready):
+            if last is None or r != last[0]:
+                last = (r, self.generate(**r, prepared=cond)[0])
+            yield last[1]
 
     @staticmethod
     def _step_ok(step, total, mode):

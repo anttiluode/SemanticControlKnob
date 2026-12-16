@@ -118,3 +118,12 @@ Tested only on a tiny random copy of the pipeline (`test_flux_knob.py`): β=1 is
 matches the pipeline's own, and every block and layer is reached. No pictures from the real weights have been
 looked at yet.
 
+
+## Animation
+
+The **Animate** panel (both `img_knob.py` and `flux_knob.py`) takes the current settings and moves one of them, β,
+layer or pan α, over a number of frames with the same noise seed. It writes PNG frames, `anim.gif` and, if
+`imageio` and `imageio-ffmpeg` are installed, `anim.mp4` into `runs/<time>-anim/`, with the settings beside them.
+
+A smooth change of β need not give a smooth film: a 4-step model can jump between neighbouring frames. This is a
+parameter sweep played back, not a feedback loop of the Deforum kind, where each frame is made from the one before.

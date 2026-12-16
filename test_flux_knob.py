@@ -1,4 +1,5 @@
 """flux_knob on a tiny random FLUX.2 klein pipeline: no downloads, checks the wiring and not the pictures."""
+import tempfile
 import unittest
 from unittest import mock
 
@@ -6,6 +7,7 @@ import numpy as np
 import torch
 from diffusers import (AutoencoderKLFlux2, FlowMatchEulerDiscreteScheduler, Flux2KleinPipeline,
                        Flux2Transformer2DModel)
+from PIL import Image
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
 import flux_knob
@@ -131,6 +133,23 @@ class FluxKnob(unittest.TestCase):
         self.assertFalse(np.array_equal(pixels(knob), pixels(rand)))
         self.run_(target='spatial', beta=0.0, stage='single', notes=4, step_mode='late')
         self.run_(target='both', beta=2.0, pan='a storm at sea', alpha=0.5, clip_layer=3, sealed=True)
+
+    def test_animation(self):
+        base = dict(prompt=PROMPT, target='text', beta=1.0, stage='double', sealed=True, steps=1, size=SIZE, seed=1,
+                    clip_layer=3)
+        reqs = img_knob.anim_requests(self.lens, base, 'beta', 0.0, 2.0, 5)
+        self.assertEqual([r['beta'] for r in reqs], [0.0, 0.5, 1.0, 1.5, 2.0])
+        frames = list(img_knob.render_frames(self.lens, reqs))
+        for r, im in zip(reqs, frames):        # encoding ahead of time gives the same pictures
+            self.assertTrue(np.array_equal(pixels(im), pixels(self.lens.generate(**r)[0])))
+        layers = img_knob.anim_requests(self.lens, dict(base, target='spatial', stage='all'), 'layer', 1, 99, 5)
+        self.assertEqual([r['block'] for r in layers], [1, 2, 3, 4, 5])
+        with self.assertRaises(ValueError):
+            img_knob.anim_requests(self.lens, base, 'alpha', 0, 1, 4)
+        with tempfile.TemporaryDirectory() as d:
+            paths = img_knob.write_animation(d, frames, fps=8, loop=True)
+            with Image.open(paths[0]) as gif:
+                self.assertGreater(gif.n_frames, 1)
 
     def test_layer_sweep_and_page(self):
         req = dict(prompt=PROMPT, target='spatial', beta=0.0, stage='single', steps=1, size=SIZE, seed=1)
