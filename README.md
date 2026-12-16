@@ -1,31 +1,41 @@
 # SemanticControlKnob
 
-Video of me using it: https://youtube.com/live/Qd-BHyasUSY 
+One knob inside a frozen AI model. It makes the parts of what the model is holding (words, or places in a picture)
+more alike or more different from each other. Your prompt stays the same, nothing is trained, and in the middle
+position the model is untouched.
 
-Can make things like this: 
+**Video of me playing with the FLUX version:** https://youtube.com/live/Qd-BHyasUSY
 
-![gif](download.gif)
+![A Rubik's cube turning into a toy town and back, made with the knob](download.gif)
 
-![pic](pic.png)
-
-One knob for how different a passage's tokens are from each other inside a frozen model. The words never change.
-It started as a text experiment in Qwen and now also turns inside two image models.
-
-**Pictures:** [IMAGE.md](IMAGE.md): the same knob inside SDXL-Turbo (`img_knob.py`) and FLUX.2 [klein] 4B (`flux_knob.py`).
-
-**Paper:** [PAPER.md](PAPER.md) ([PDF](paper.pdf)): *One note and a choir*. Follows [Another](https://github.com/anttiluode/Another), the context lens.
+*Made with the knob: a Rubik's cube turns into a play town and back.*
 
 ```
-beta = 0     every passage token points the same way (the lens "zoom all")
-beta = 1     Qwen untouched
+beta = 0     everything points the same way
+beta = 1     the model untouched
 beta > 1     differences sharpened
 ```
 
-`sealed` closes the leak found in the lens: the question and answer can no longer read the clean passage below the lens layer, so what they know of it comes through the edit.
+## Pictures
+
+The same knob in two image models. Each has two lenses: one on the **words** as the model reads your prompt, one on
+the **picture** while it is being drawn. The page shows your result beside the untouched one, with the same noise
+seed, and the **Animate** panel turns a moving setting into a GIF or MP4.
+
+| program | model | download | model licence |
+|---|---|---|---|
+| `python flux_knob.py` | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B), newer | about 16 GB | Apache 2.0 |
+| `python img_knob.py` | [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo), lighter | several GB | Stability AI non-commercial community licence |
+
+![The text lens in SDXL-Turbo: a small turn of the knob beside the baseline](images/text-lens.jpg)
+
+*SDXL-Turbo, text lens, β = 1.18. Left: through the knob. Right: the baseline. Same seed, same words.*
+
+How it works, what has been seen and what is not yet known: [IMAGE.md](IMAGE.md).
 
 ## Getting started
 
-You need Python 3 (used so far with 3.13) and, for the image programs, an NVIDIA card. The author runs all three on
+You need Python 3 (used so far with 3.13) and, for the image programs, an NVIDIA card. The author runs them on
 an RTX 3060 (12 GB) with 24 GB of RAM on Windows.
 
 ```
@@ -42,17 +52,8 @@ python -m pip install -r requirements.txt
 python -c "import torch; print(torch.cuda.is_available())"     # True means the GPU will be used
 ```
 
-Run one of the three. Each opens a page in your browser and downloads its model the first time.
-
-| command | what you get | model (download) | model licence |
-|---|---|---|---|
-| `python knob.py` | text: what Qwen retells with the knob turned | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (a few GB) | Apache 2.0 |
-| `python img_knob.py` | pictures, fast | [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo) (several GB) | Stability AI non-commercial community licence |
-| `python flux_knob.py` | pictures, newer model | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (about 16 GB) | Apache 2.0 |
-
-The MIT licence below covers this code only. Each model comes under its own licence; read it before commercial use.
-
-The pages run on your own machine only (127.0.0.1). `knob.py` also runs without a GPU, slowly.
+Then run `python flux_knob.py` or `python img_knob.py` (or `python knob.py` for text). A page opens in your browser and
+the model downloads the first time. The pages run on your own machine only (127.0.0.1).
 
 **If something fails**
 
@@ -64,7 +65,18 @@ The pages run on your own machine only (127.0.0.1). `knob.py` also runs without 
 | a warning about symlinks on Windows | harmless |
 | the process ends during loading with no message | check free RAM and page file; `flux_knob.py` prints both at start |
 
-## Text experiments (`knob.py`)
+## Language
+
+The knob started here, on text, inside Qwen. The words of a passage never change; only how different its tokens are
+from each other does. You read what the model retells.
+
+`python knob.py` uses [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (a few GB, Apache 2.0). It also runs
+without a GPU, slowly.
+
+![The text page: passage, question, contrast slider, and what Qwen retells](pic.png)
+
+`sealed` closes a leak: the question and answer can no longer read the clean passage below the lens layer, so what
+they know of it comes through the edit.
 
 ```bat
 python knob.py
@@ -81,7 +93,6 @@ python -u knob.py notes --dtype float32
 python -u knob.py beta --dtype float32
 python -u knob.py swap --dtype float32
 python -u knob.py split --dtype float32
-python -m unittest -v test_knob test_img_knob test_flux_knob
 ```
 
 | command | asks |
@@ -93,9 +104,9 @@ python -m unittest -v test_knob test_img_knob test_flux_knob
 | `beta` | sealed: the who-did-what score from beta 0 to 3, random control over 5 draws |
 | `split` | sealed: cut the event sentence into two notes; does it matter whether the cut parts the two nouns? |
 
-The tests use tiny random models and download nothing. Each command writes `runs/<time>-<name>/report.md` and `results.json`. Push them and they can be read.
+Each command writes `runs/<time>-<name>/report.md` and `results.json`. Push them and they can be read.
 
-## Results so far (Qwen3-1.7B, sealed, float32)
+### Results so far (Qwen3-1.7B, sealed, float32)
 
 Who did what, 48 passages, share correct (chance 0.50):
 
@@ -115,4 +126,21 @@ Details in [PAPER.md](PAPER.md), section 7.
 
 Passages for the page and the commands must fit in one context; there is no chunking and no cache, so very long texts are slow.
 
-Built with Claude. MIT.
+## Tests
+
+```
+python -m unittest -v test_knob test_img_knob test_flux_knob
+```
+
+They use tiny random models and download nothing. They check the wiring, not the quality of the output.
+
+## Where it came from
+
+- [Another](https://github.com/anttiluode/Another), the context lens this grew out of.
+- The paper, on the text experiments: *One note and a choir*, [PAPER.md](PAPER.md) ([PDF](paper.pdf)).
+- The image write-up: [IMAGE.md](IMAGE.md).
+
+Built with Claude. The first SDXL-Turbo version was written by Gemini.
+
+The code is MIT licensed. That does not cover the models: each comes under its own licence, so read it before
+commercial use.
