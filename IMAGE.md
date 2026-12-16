@@ -101,8 +101,9 @@ pip install -U diffusers transformers accelerate
 python3.13 flux_knob.py          # http://127.0.0.1:8769/
 ```
 
-The first run downloads roughly 16 GB. The text encoder and the transformer take turns on the GPU, which is how it
-fits a 12 GB card; the other one waits in ordinary RAM.
+The first run downloads roughly 16 GB and needs `brotli` 1.2.0 or newer. The text encoder and the transformer take
+turns on the GPU, which is how it fits a 12 GB card. Their weights stay in ordinary RAM the whole time and the GPU
+gets a copy: the usual offload, which copies them back, crashed on Windows with 24 GB of RAM.
 
 Two things differ from SDXL-Turbo, so the two sets of pictures are not the same experiment:
 
@@ -114,6 +115,6 @@ Two things differ from SDXL-Turbo, so the two sets of pictures are not the same 
   not an attention module's contribution, so expect the same β to hit harder.
 
 Tested only on a tiny random copy of the pipeline (`test_flux_knob.py`): β=1 is pixel-identical, the encoding
-matches the pipeline's own, and every block and layer is reached. It has not been run on the real weights, so there
-is nothing yet to say about the pictures.
+matches the pipeline's own, and every block and layer is reached. No pictures from the real weights have been
+looked at yet.
 

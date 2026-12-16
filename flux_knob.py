@@ -63,6 +63,31 @@ PAGE_TEXT = (
 )
 
 
+class Swapper:
+    """One big model on the GPU at a time. The weights in RAM are never touched: the GPU gets a copy, and
+    taking a model off just points it back at the originals. (accelerate's offload copies them back to the
+    CPU instead, which crashed with an access violation on Windows with 24 GB RAM.)"""
+
+    def __init__(self, device):
+        self.device, self.resident, self.home = device, None, []
+
+    def use(self, module):
+        if module is self.resident:
+            return
+        self.release()
+        self.resident = module
+        for t in list(module.parameters()) + list(module.buffers()):
+            self.home.append((t, t.data))
+            t.data = t.data.to(self.device)
+
+    def release(self):
+        for t, data in self.home:
+            t.data = data
+        self.home, self.resident = [], None
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
 class KleinLens:
     name = 'FLUX.2 klein 4B'
     page_text = PAGE_TEXT
@@ -88,12 +113,13 @@ class KleinLens:
         if pipe is None:
             raise RuntimeError(f'Could not load {model_id}: {last_err}') from last_err   # keep where it broke
         pipe.set_progress_bar_config(disable=True)
-        if self.device == 'cuda':
-            pipe.enable_model_cpu_offload()     # text encoder and transformer take turns on the GPU
-        else:
-            pipe.to(self.device)
+        # The text encoder is used here, not by the pipeline, which is only ever handed finished embeddings.
+        self.encoder = pipe.text_encoder
+        pipe.register_modules(text_encoder=None)
+        pipe.vae.to(self.device)                    # small, stays on the GPU
+        self.swap = Swapper(self.device)            # text encoder and transformer take turns
         self.pipe = pipe
-        self.layers = pipe.text_encoder.model.layers
+        self.layers = self.encoder.model.layers
         n = len(self.layers)
         self.out_layers = (9, 18, 27) if n >= 27 else (n // 4, n // 2, 3 * n // 4)
         self.clip_layers = self.out_layers[-1]      # nothing above this is read
@@ -112,7 +138,8 @@ class KleinLens:
         With clip_layer > 0 the edit happens inside the encoder. Embeds are what the pipeline would build."""
         key = ('enc', prompt)
         if edit is None and key in self.cache:
-            return self.cache[key]
+            embeds, s, e = self.cache[key]
+            return embeds.to(self.device), s, e, None
         tok = self.pipe.tokenizer
 
         def template(content):
@@ -141,20 +168,19 @@ class KleinLens:
             # prepend: transformers records hidden states in a hook of its own, which must see the edit
             hook = self.layers[clip_layer - 1].register_forward_hook(fn, prepend=True)
         try:
-            dev = self.pipe._execution_device
-            out = self.pipe.text_encoder(input_ids=enc['input_ids'].to(dev),
-                                         attention_mask=enc['attention_mask'].to(dev),
-                                         output_hidden_states=True, use_cache=False)
+            self.swap.use(self.encoder)
+            out = self.encoder(input_ids=enc['input_ids'].to(self.device),
+                               attention_mask=enc['attention_mask'].to(self.device),
+                               output_hidden_states=True, use_cache=False)
         finally:
             if hook:
                 hook.remove()
-        embeds = torch.cat([out.hidden_states[k][0] for k in self.out_layers], dim=-1).to(self.pipe.text_encoder.dtype)
-        res = (embeds, s, e, stats.get('xy'))
+        embeds = torch.cat([out.hidden_states[k][0] for k in self.out_layers], dim=-1).to(self.encoder.dtype)
         if edit is None:
             if len(self.cache) > 200:
                 self.cache.clear()
-            self.cache[key] = res
-        return res
+            self.cache[key] = (embeds.cpu(), s, e)     # in RAM: hundreds of these would fill the card
+        return embeds, s, e, stats.get('xy')
 
     def condition(self, prompt, beta, notes, sealed, flat, control, pan, alpha, clip_layer, ctrl_seed, turn):
         """The 512 text slots the transformer reads, and what was done to the word slots."""
@@ -209,6 +235,7 @@ class KleinLens:
         return blocks if stage == 'all' else blocks[-1:]
 
     def _run(self, embeds, steps, size, seed):
+        self.swap.use(self.pipe.transformer)
         return self.pipe(prompt_embeds=embeds[None], num_inference_steps=steps, guidance_scale=1.0,
                          height=size, width=size, text_encoder_out_layers=self.out_layers,
                          generator=torch.Generator(device=self.device).manual_seed(seed)).images[0]

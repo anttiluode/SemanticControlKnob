@@ -70,9 +70,23 @@ class FluxKnob(unittest.TestCase):
 
     def test_our_encoding_is_the_pipelines(self):
         ours, s, e, _ = self.lens.encode(PROMPT)
-        theirs, _ = self.lens.pipe.encode_prompt(PROMPT, device='cpu', text_encoder_out_layers=self.lens.out_layers)
+        theirs = Flux2KleinPipeline._get_qwen3_prompt_embeds(
+            self.lens.encoder, self.lens.pipe.tokenizer, PROMPT, device='cpu',
+            hidden_states_layers=self.lens.out_layers)
         self.assertTrue(torch.equal(ours, theirs[0]))
         self.assertEqual(e - s, len(PROMPT.split()))
+
+    def test_swapping_never_writes_the_ram_copy(self):
+        a, b = torch.nn.Linear(3, 3), torch.nn.BatchNorm1d(3)
+        home = [t.data_ptr() for m in (a, b) for t in [*m.parameters(), *m.buffers()]]
+        swap = flux_knob.Swapper(torch.float64)    # .to() takes this too: a stand-in that needs no GPU
+        swap.use(a)
+        self.assertEqual(a.weight.dtype, torch.float64)
+        swap.use(b)
+        self.assertEqual(a.weight.dtype, torch.float32)
+        self.assertEqual(b.running_mean.dtype, torch.float64)
+        swap.release()
+        self.assertEqual(home, [t.data_ptr() for m in (a, b) for t in [*m.parameters(), *m.buffers()]])
 
     def test_beta_one_changes_nothing(self):
         base = pixels(self.lens.base_image(PROMPT, 2, SIZE, 1))
