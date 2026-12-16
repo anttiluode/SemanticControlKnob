@@ -1,0 +1,664 @@
+"""Semantic contrast knob for SDXL-Turbo (text cross-attention + UNet spatial patches).
+
+Applies the exact same norm-preserving contrast math as SemanticControlKnob:
+    x_i = a_i m + e_i
+    y_i = |x_i| * unit(a_i m + beta * e_i)
+with matched-angle random rotation control (rotate_like), multi-note/tile splits (notes),
+centroid panning (pan), and a leak-free sealed mode for SDXL text conditioning.
+
+Run local web UI:
+    python3.13 img_knob.py
+
+Run CLI sweeps (saves a labeled PNG contact sheet + results.json in runs/):
+    python3.13 -u img_knob.py --sweep beta --target text --sealed
+    python3.13 -u img_knob.py --sweep notes --target text --sealed
+    python3.13 -u img_knob.py --sweep beta --target spatial --stage mid
+    python3.13 -u img_knob.py --sweep notes --target spatial --stage up0
+"""
+import argparse
+import base64
+import io
+import json
+import os
+import threading
+import time
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import numpy as np
+import torch
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODEL_ID = 'stabilityai/sdxl-turbo'
+DEFAULT_PROMPT = 'A red dog chasing a blue cat on a snowy harbour pier at dawn'
+SWEEP_BETAS = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
+SWEEP_NOTES = [1, 2, 4, 8, 16, 0]  # 0 = untouched
+
+GRID_2D = {1: (1, 1), 2: (1, 2), 4: (2, 2), 8: (2, 4), 16: (4, 4), 32: (4, 8), 64: (8, 8)}
+
+
+# ------------------------------------------------------------------ pure tensor maths
+def unit(v):
+    return v / v.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+
+
+def eff_rank(x):
+    """Effective rank exp(-sum p log p) of normalized squared singular values."""
+    if x.shape[0] < 2:
+        return 1.0
+    s = torch.linalg.svdvals(x.float())
+    p = s ** 2
+    tot = p.sum()
+    if tot < 1e-12:
+        return 1.0
+    p = (p / tot).clamp_min(1e-12)
+    return float(torch.exp(-(p * p.log()).sum()).item())
+
+
+def contrast_1d(x, beta, notes=0, flat=False):
+    """x: (N, D). Split into `notes` contiguous chunks (0 or 1 = whole span) and scale contrast."""
+    if x.shape[0] <= 1:
+        return x
+    if beta == 1.0 and not flat:
+        return x
+    chunks = [x] if notes <= 1 else list(x.tensor_split(min(notes, x.shape[0])))
+    out = []
+    for part in chunks:
+        if part.shape[0] == 0:
+            continue
+        m = unit(part.mean(0))
+        if beta == 0.0:
+            d = m.expand_as(part)
+        elif beta == 1.0:
+            d = unit(part)
+        else:
+            a = (part @ m).unsqueeze(-1)
+            d = unit(a * m + beta * (part - a * m))
+        norms = part.norm(dim=-1, keepdim=True)
+        if flat:
+            norms = norms.mean().expand_as(norms)
+        out.append(norms * d)
+    return torch.cat(out, dim=0)
+
+
+def contrast_2d(feat, beta, notes=0, flat=False):
+    """feat: (H, W, C). Split into 2D grid tiles if notes > 1, apply contrast inside each tile."""
+    H, W, C = feat.shape
+    if beta == 1.0 and not flat:
+        return feat
+    gh, gw = GRID_2D.get(notes, (1, 1)) if notes > 1 else (1, 1)
+    gh, gw = min(gh, H), min(gw, W)
+    rows = []
+    for r_band in feat.tensor_split(gh, dim=0):
+        cols = []
+        for tile in r_band.tensor_split(gw, dim=1):
+            th, tw, tc = tile.shape
+            edited = contrast_1d(tile.reshape(th * tw, tc), beta, notes=1, flat=flat)
+            cols.append(edited.reshape(th, tw, tc))
+        rows.append(torch.cat(cols, dim=1))
+    return torch.cat(rows, dim=0)
+
+
+def rotate_like(x, y, seed=7919):
+    """Matched-angle random control: turn each vector by exact lens angle in a random direction."""
+    g = torch.Generator().manual_seed(seed)
+    xh = unit(x)
+    cos = torch.nn.functional.cosine_similarity(x, y, dim=-1).clamp(-1, 1).unsqueeze(-1)
+    u = torch.randn(x.shape, generator=g).to(x.device, x.dtype)
+    u = unit(u - (u * xh).sum(-1, keepdim=True) * xh)
+    return y.norm(dim=-1, keepdim=True) * (cos * xh + (1 - cos ** 2).clamp_min(0).sqrt() * u)
+
+
+def pan_shift(x, target_mean, alpha, control=False, seed=7919):
+    if alpha == 0.0 or target_mean is None:
+        return x
+    delta = alpha * (target_mean.to(x.device, x.dtype) - x.mean(0))
+    if control:
+        g = torch.Generator().manual_seed(seed)
+        r = unit(torch.randn(1, x.shape[-1], generator=g).to(x.device, x.dtype))
+        delta = delta.norm() * r.squeeze(0)
+    return x + delta
+
+
+def metrics(x, y):
+    m = unit(x.mean(0))
+    ang = lambda v: float(torch.rad2deg(torch.arccos((unit(v) @ m).clamp(-1, 1))).mean().item())
+    cos = float(torch.nn.functional.cosine_similarity(x, y, dim=-1).mean().item())
+    return dict(
+        tokens=int(x.shape[0]),
+        angle=round(ang(x), 1),
+        angle_knob=round(ang(y), 1),
+        cos=round(cos, 4),
+        rank=round(eff_rank(x), 2),
+        rank_knob=round(eff_rank(y), 2),
+    )
+
+
+# ------------------------------------------------------------------ SDXL-Turbo wrapper
+class TurboLens:
+    def __init__(self, model_id=MODEL_ID, device=None):
+        from diffusers import AutoPipelineForText2Image
+        self.device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
+        self.dtype = torch.float16 if self.device == 'cuda' else torch.float32
+        self.lock = threading.Lock()
+        self.cache = {}
+
+        pipe = None
+        attempts = [(True, dict(variant='fp16')), (True, dict()), (False, dict(variant='fp16')), (False, dict())]
+        if self.dtype != torch.float16:
+            attempts = [(True, dict()), (False, dict())]
+        last_err = None
+        for local_only, extra in attempts:
+            try:
+                pipe = AutoPipelineForText2Image.from_pretrained(
+                    model_id, torch_dtype=self.dtype, local_files_only=local_only, **extra
+                )
+                print(f'Loaded {model_id} (local_only={local_only}, {extra or "default"}, {self.dtype})')
+                break
+            except Exception as e:
+                last_err = e
+        if pipe is None:
+            raise RuntimeError(f'Could not load {model_id}: {last_err}')
+
+        pipe.set_progress_bar_config(disable=True)
+        self.pipe = pipe.to(self.device)
+        self.unet = self.pipe.unet
+        self.stages = {
+            'down1': list(self.unet.down_blocks[1].attentions),
+            'down2': list(self.unet.down_blocks[2].attentions),
+            'mid': list(self.unet.mid_block.attentions),
+            'up0': list(self.unet.up_blocks[0].attentions),
+            'up1': list(self.unet.up_blocks[1].attentions),
+        }
+        self.stages['all'] = sum(self.stages.values(), [])
+        self.empty_pe, self.empty_pooled, _ = self.encode('')
+
+    @torch.no_grad()
+    def encode(self, prompt):
+        key = ('enc', prompt)
+        if key in self.cache:
+            return self.cache[key]
+        ids = self.pipe.tokenizer(prompt, truncation=True, max_length=77, return_tensors='pt').input_ids[0]
+        eos = max(2, min(76, int(len(ids) - 1)))
+        pe, _, pooled, _ = self.pipe.encode_prompt(
+            prompt=prompt, device=self.device, num_images_per_prompt=1, do_classifier_free_guidance=False
+        )
+        res = (pe.detach().clone(), pooled.detach().clone(), eos)
+        if len(self.cache) > 200:
+            self.cache.clear()
+        self.cache[key] = res
+        return res
+
+    @torch.no_grad()
+    def spatial_means(self, prompt, stage, steps, size, seed):
+        """Record per-step, per-module spatial mean vectors for panning in spatial mode."""
+        key = ('smean', prompt, stage, steps, size, seed)
+        if key in self.cache:
+            return self.cache[key]
+        pe, pooled, _ = self.encode(prompt)
+        means = {}
+        state = dict(step=-1)
+        hooks = []
+
+        def on_unet(mod, inp):
+            state['step'] += 1
+
+        hooks.append(self.unet.register_forward_pre_hook(on_unet))
+        for idx, mod in enumerate(self.stages[stage]):
+            def grab(m, inp, out, idx=idx):
+                h = out[0] if isinstance(out, tuple) else (out.sample if hasattr(out, 'sample') else out)
+                means[(state['step'], idx)] = h[0].float().permute(1, 2, 0).reshape(-1, h.shape[1]).mean(0).detach().clone()
+            hooks.append(mod.register_forward_hook(grab))
+        try:
+            self.pipe(
+                prompt_embeds=pe, pooled_prompt_embeds=pooled,
+                num_inference_steps=steps, guidance_scale=0.0, height=size, width=size,
+                generator=torch.Generator(device=self.device).manual_seed(seed),
+            )
+        finally:
+            for h in hooks:
+                h.remove()
+        self.cache[key] = means
+        return means
+
+    def _step_ok(self, step, total, mode):
+        if mode == 'first':
+            return step == 0
+        if mode == 'early':
+            return step < max(1, total // 2)
+        if mode == 'late':
+            return step >= max(1, total // 2)
+        return True
+
+    @torch.no_grad()
+    def generate(self, prompt, target='text', beta=1.0, notes=0, stage='mid', step_mode='all',
+                 sealed=False, flat=False, control=False, pan='', alpha=0.0,
+                 steps=4, size=512, seed=42, ctrl_seed=7919):
+        pe, pooled, eos = self.encode(prompt)
+        pe, pooled = pe.clone(), pooled.clone()
+        stat_x, stat_y = None, None
+        hooks = []
+
+        # --- Text lens (cross-attention conditioning)
+        if target in ('text', 'both'):
+            x = pe[0, 1:eos].float()
+            y = contrast_1d(x, beta, notes=notes, flat=flat)
+            if control and (beta != 1.0 or flat):
+                y = rotate_like(x, y, seed=ctrl_seed)
+            if pan.strip() and alpha != 0.0:
+                t_pe, _, t_eos = self.encode(pan.strip())
+                t_mean = t_pe[0, 1:t_eos].float().mean(0)
+                y = pan_shift(y, t_mean, alpha, control=control and beta == 1.0, seed=ctrl_seed)
+            pe[0, 1:eos] = y.to(pe.dtype)
+            if sealed:
+                # Close both SDXL bypasses: padding tokens + pooled CLIP-G ResNet conditioning
+                pe[0, eos:77] = self.empty_pe[0, eos:77].to(pe.dtype)
+                pooled = self.empty_pooled.clone().to(pooled.dtype)
+            stat_x, stat_y = x, y
+
+        # --- Spatial lens (UNet Transformer2DModel feature maps)
+        if target in ('spatial', 'both'):
+            pan_means = (self.spatial_means(pan.strip(), stage, steps, size, seed)
+                         if (pan.strip() and alpha != 0.0) else None)
+            state = dict(step=-1)
+            hooks.append(self.unet.register_forward_pre_hook(lambda m, i: state.__setitem__('step', state['step'] + 1)))
+            mods = self.stages[stage]
+            for idx, mod in enumerate(mods):
+                def edit_spatial(m, inp, out, idx=idx):
+                    nonlocal stat_x, stat_y
+                    if not self._step_ok(state['step'], steps, step_mode):
+                        return None
+                    is_tup = isinstance(out, tuple)
+                    h = out[0] if is_tup else (out.sample if hasattr(out, 'sample') else out)
+                    B, C, H, W = h.shape
+                    feat = h[0].float().permute(1, 2, 0)  # (H, W, C)
+                    x2 = feat.reshape(H * W, C)
+                    y_feat = contrast_2d(feat, beta, notes=notes, flat=flat)
+                    y2 = y_feat.reshape(H * W, C)
+                    if control and (beta != 1.0 or flat):
+                        y2 = rotate_like(x2, y2, seed=ctrl_seed + state['step'] * 31 + idx)
+                    if pan_means is not None and (state['step'], idx) in pan_means:
+                        y2 = pan_shift(y2, pan_means[(state['step'], idx)], alpha,
+                                       control=control and beta == 1.0, seed=ctrl_seed + idx)
+                    if stat_x is None or target == 'spatial':
+                        stat_x, stat_y = x2, y2
+                    h_new = h.clone()
+                    h_new[0] = y2.reshape(H, W, C).permute(2, 0, 1).to(h.dtype)
+                    if is_tup:
+                        return (h_new,) + out[1:]
+                    if hasattr(out, 'sample'):
+                        out.sample = h_new
+                        return out
+                    return h_new
+                hooks.append(mod.register_forward_hook(edit_spatial))
+
+        try:
+            img = self.pipe(
+                prompt_embeds=pe, pooled_prompt_embeds=pooled,
+                num_inference_steps=steps, guidance_scale=0.0, height=size, width=size,
+                generator=torch.Generator(device=self.device).manual_seed(seed),
+            ).images[0]
+        finally:
+            for h in hooks:
+                h.remove()
+
+        info = metrics(stat_x, stat_y) if stat_x is not None else dict(tokens=0, angle=0, angle_knob=0, cos=1, rank=0, rank_knob=0)
+        return img, info
+
+    def base_image(self, prompt, steps, size, seed, sealed=False, target='text'):
+        key = ('base', prompt, steps, size, seed, sealed if target in ('text', 'both') else False)
+        if key not in self.cache:
+            img, _ = self.generate(prompt, target=target, beta=1.0, sealed=sealed, steps=steps, size=size, seed=seed)
+            self.cache[key] = img
+        return self.cache[key]
+
+
+def img_to_b64(img):
+    buf = io.BytesIO()
+    img.save(buf, format='PNG')
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
+def pixel_diff(a, b):
+    aa = np.asarray(a, dtype=np.float32)
+    bb = np.asarray(b, dtype=np.float32)
+    return round(float(np.abs(aa - bb).mean()), 2)
+
+
+def make_sheet(rows_imgs, labels, cell=320):
+    """Build a labeled PNG contact sheet from a list of rows of PIL Images."""
+    nrows = len(rows_imgs)
+    ncols = max(len(r) for r in rows_imgs)
+    pad, hdr = 10, 34
+    W = ncols * (cell + pad) + pad
+    H = nrows * (cell + hdr + pad) + pad
+    sheet = Image.new('RGB', (W, H), (22, 24, 28))
+    draw = ImageDraw.Draw(sheet)
+    for r, (imgs, lbls) in enumerate(zip(rows_imgs, labels)):
+        for c, (im, lbl) in enumerate(zip(imgs, lbls)):
+            x = pad + c * (cell + pad)
+            y = pad + r * (cell + hdr + pad)
+            draw.text((x + 4, y + 8), lbl, fill=(235, 232, 226))
+            sheet.paste(im.resize((cell, cell), Image.Resampling.LANCZOS), (x, y + hdr))
+    return sheet
+
+
+# ------------------------------------------------------------------ embedded web UI
+HTML = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDXL-Turbo · Semantic Contrast Knob</title>
+<style>
+:root{--bg:#121315;--card:#1a1c1f;--fg:#e7e5e1;--mut:#9a9fa6;--line:#2d3035;--acc:#ff8a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header strong{font-size:16px}.mut{color:var(--mut)}
+main{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;padding:16px}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h3{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+textarea,input[type=text],input[type=number],select{width:100%;background:#111316;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+textarea{height:76px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label{display:block;margin:8px 0 3px;color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}.row .tight{flex:0 0 auto}
+button{font:inherit;background:#23262b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.primary{background:var(--acc);border-color:var(--acc);color:#121315;font-weight:600}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.presets button{font-size:12px;padding:3px 8px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.imgs{grid-template-columns:1fr}}
+.frame{background:#0d0e10;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.frame .cap{padding:7px 10px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.frame img{width:100%;display:block;aspect-ratio:1/1;object-fit:contain}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-variant-numeric:tabular-nums}
+.stats b{display:block;font-size:16px;color:var(--fg)}.stats span{font-size:12px;color:var(--mut)}
+svg{display:block;margin:6px auto;max-width:240px;width:100%}
+.strip-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.strip-cell{background:#0d0e10;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:11px;color:var(--mut)}
+.strip-cell img{width:100%;display:block}.strip-cell div{padding:4px 6px}
+.busy{opacity:.55}#err{color:#ff6b6b}
+</style></head><body>
+<header><strong>SDXL-Turbo · Semantic Contrast Knob</strong>
+<span class="mut">Same prompt, same noise seed. Dial internal token or spatial contrast, then compare against matched-angle random rotation.</span>
+<span id="err"></span></header>
+<main>
+<section>
+ <div class="card"><h3>Prompt & Seed</h3>
+  <textarea id="prompt">A red dog chasing a blue cat on a snowy harbour pier at dawn</textarea>
+  <div class="presets">
+   <button onclick="setP('A red dog chasing a blue cat on a snowy harbour pier at dawn')">Dog → Cat</button>
+   <button onclick="setP('A blue cat chasing a red dog on a snowy harbour pier at dawn')">Cat → Dog</button>
+   <button onclick="setP('At dawn fishing boats leave the harbour while an old woman mends a torn net on the pier beside her grandson')">Fishing Pier</button>
+   <button onclick="setP('A medieval knight reading a glowing book inside a quiet forest library')">Knight Library</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <div><label>seed</label><input type="number" id="seed" value="42"></div>
+   <div><label>steps</label><input type="number" id="steps" value="4" min="1" max="8"></div>
+   <div><label>size</label><select id="size"><option value="512" selected>512</option><option value="640">640</option></select></div>
+   <div class="tight" style="align-self:end"><button id="randseed">🎲</button></div>
+  </div>
+ </div>
+
+ <div class="card"><h3>Lens Controls</h3>
+  <label>target space</label>
+  <select id="target">
+   <option value="text" selected>Text lens (CLIP cross-attention tokens)</option>
+   <option value="spatial">Spatial lens (UNet 2D attention patches)</option>
+   <option value="both">Both (text + spatial)</option>
+  </select>
+
+  <label>contrast β: <b id="o_beta">1.00</b></label>
+  <input type="range" id="beta" min="0" max="350" value="100">
+  <div class="presets">
+   <button onclick="setB(0)">β=0 (1 note)</button>
+   <button onclick="setB(25)">0.25</button>
+   <button onclick="setB(50)">0.50</button>
+   <button onclick="setB(100)">1.00</button>
+   <button onclick="setB(150)">1.50</button>
+   <button onclick="setB(200)">2.00</button>
+   <button onclick="setB(300)">3.00</button>
+  </div>
+  <svg id="fan" viewBox="0 0 220 110"></svg>
+
+  <div class="row">
+   <div><label>notes / 2D tiles</label>
+    <select id="notes"><option value="0" selected>whole (1 group)</option><option value="2">2</option><option value="4">4 (2×2)</option><option value="8">8 (2×4)</option><option value="16">16 (4×4)</option><option value="64">64 (8×8 spatial)</option></select></div>
+   <div><label>UNet stage (spatial)</label>
+    <select id="stage"><option value="down1">down1 (32×32)</option><option value="down2">down2 (16×16)</option><option value="mid" selected>mid (16×16)</option><option value="up0">up0 (16×16)</option><option value="up1">up1 (32×32)</option><option value="all">all attn</option></select></div>
+  </div>
+
+  <label>denoise steps edited (spatial)</label>
+  <select id="step_mode"><option value="all" selected>all steps</option><option value="first">step 1 only (layout)</option><option value="early">early half</option><option value="late">late half (detail)</option></select>
+
+  <label>pan toward… (optional centroid shift, α=<b id="o_alpha">0.00</b>)</label>
+  <input type="text" id="pan" placeholder="e.g. a violent storm at sea, oil painting">
+  <input type="range" id="alpha" min="0" max="150" value="0">
+
+  <label><input type="checkbox" id="sealed" checked> sealed (text: neutralize pooled CLIP-G + pad tokens)</label>
+  <label><input type="checkbox" id="flat"> flat norms (equalize vector lengths rᵢ)</label>
+  <label><input type="checkbox" id="control"> random control (same angle per token, random direction)</label>
+
+  <div class="row" style="margin-top:12px">
+   <button class="primary" id="go">Render</button>
+   <button id="reset">Reset</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <button id="sweep_beta">Sweep β (Knob vs Random)</button>
+   <button id="sweep_notes">Sweep Notes (β=0)</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="card">
+  <div class="imgs">
+   <div class="frame"><div class="cap"><span>Through the knob</span><span id="tag_k"></span></div><img id="img_k"></div>
+   <div class="frame"><div class="cap"><span>Baseline (β = 1.00)</span><span id="tag_b"></span></div><img id="img_b"></div>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+
+ <div class="card" id="sweep_card" hidden>
+  <h3 id="sweep_title">Sweep</h3>
+  <div id="sweep_out"></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function setP(s){$('prompt').value=s;look()}
+function setB(v){$('beta').value=v;fan();look()}
+function fan(){
+ const b=$('beta').value/100;
+ $('o_beta').textContent=b.toFixed(2)+(b===0?' (collapsed)':b===1?' (original)':'');
+ $('o_alpha').textContent=($('alpha').value/100).toFixed(2);
+ $('fan').innerHTML=[-28,-17,-6,7,18,31].map(d=>{const a=Math.atan(b*Math.tan(d*Math.PI/180));
+  return `<line x1="20" y1="55" x2="${20+170*Math.cos(a)}" y2="${55+170*Math.sin(a)*0.55}" stroke="var(--acc)" stroke-width="2" opacity=".75"/>`}).join('')
+  +'<line x1="20" y1="55" x2="208" y2="55" stroke="var(--mut)" stroke-dasharray="5 4"/>';
+}
+const params=()=>({
+ prompt:$('prompt').value, target:$('target').value, beta:$('beta').value/100, notes:+$('notes').value,
+ stage:$('stage').value, step_mode:$('step_mode').value, sealed:$('sealed').checked, flat:$('flat').checked,
+ control:$('control').checked, pan:$('pan').value, alpha:$('alpha').value/100,
+ steps:+$('steps').value, size:+$('size').value, seed:+$('seed').value
+});
+async function post(path,body){
+ document.body.classList.add('busy');$('err').textContent='';
+ try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error);return j;}
+ catch(e){$('err').textContent=e.message;throw e;}
+ finally{document.body.classList.remove('busy');}
+}
+const st=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+async function look(){
+ fan();
+ const p=params(), r=await post('/look', p);
+ $('img_k').src=r.knob; $('img_b').src=r.base;
+ $('tag_k').textContent=`${p.target} · β=${p.beta.toFixed(2)}${p.control?' · random':''}`;
+ $('tag_b').textContent=(p.sealed&&p.target!=='spatial')?'sealed baseline':'untouched';
+ const m=r.metrics;
+ $('stats').innerHTML=st(m.tokens,'edited slots')+st(`${m.angle}° → ${m.angle_knob}°`,'mean angle to m̂')
+  +st(m.cos.toFixed(3),'cosine to orig')+st(`${m.rank} → ${m.rank_knob}`,'effective rank')
+  +st(r.img_diff,'mean pixel Δ (0–255)');
+}
+async function doSweep(kind){
+ const r=await post('/sweep', {...params(), kind});
+ $('sweep_card').hidden=false;
+ $('sweep_title').textContent=r.title;
+ $('sweep_out').innerHTML=r.rows.map(row=>
+  `<div class="mut" style="margin-top:10px;font-weight:600">${row.name}</div>`
+  +`<div class="strip-row">${row.items.map(it=>
+   `<div class="strip-cell"><img src="${it.img}"><div><b>${it.label}</b><br>cos ${it.cos} · r_eff ${it.rank}<br>Δpx ${it.diff}</div></div>`
+  ).join('')}</div>`).join('');
+}
+$('beta').oninput=fan; $('alpha').oninput=fan;
+['beta','alpha','target','notes','stage','step_mode','sealed','flat','control','steps','size','seed'].forEach(i=>$(i).onchange=look);
+$('go').onclick=look;
+$('randseed').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);look()};
+$('reset').onclick=()=>{$('beta').value=100;$('notes').value=0;$('alpha').value=0;$('control').checked=false;$('flat').checked=false;fan();look()};
+$('sweep_beta').onclick=()=>doSweep('beta');
+$('sweep_notes').onclick=()=>doSweep('notes');
+fan(); look();
+</script></body></html>
+"""
+
+
+def serve(lens, port=8768, open_browser=True):
+    page = HTML.encode('utf-8')
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def _send(self, code, body, kind):
+            self.send_response(code)
+            self.send_header('Content-Type', kind)
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            self._send(200, page, 'text/html; charset=utf-8')
+
+        def do_POST(self):
+            req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
+            try:
+                with lens.lock:
+                    if self.path == '/look':
+                        base = lens.base_image(req['prompt'], req['steps'], req['size'], req['seed'],
+                                               sealed=req['sealed'], target=req['target'])
+                        img, m = lens.generate(**req)
+                        out = dict(ok=True, knob=img_to_b64(img), base=img_to_b64(base),
+                                   metrics=m, img_diff=pixel_diff(img, base))
+                    elif self.path == '/sweep':
+                        kind = req.pop('kind', 'beta')
+                        base = lens.base_image(req['prompt'], req['steps'], req['size'], req['seed'],
+                                               sealed=req['sealed'], target=req['target'])
+                        rows = []
+                        if kind == 'beta':
+                            for ctrl, name in ((False, 'Knob'), (True, 'Matched-Angle Random Control')):
+                                items = []
+                                for b in SWEEP_BETAS:
+                                    im, m = lens.generate(**dict(req, beta=b, control=ctrl))
+                                    items.append(dict(label=f'β={b}', img=img_to_b64(im),
+                                                      cos=f'{m["cos"]:.2f}', rank=f'{m["rank_knob"]:.1f}',
+                                                      diff=pixel_diff(im, base)))
+                                rows.append(dict(name=name, items=items))
+                            title = f'β sweep ({req["target"]}, sealed={req["sealed"]}, stage={req["stage"]})'
+                        else:
+                            items = []
+                            for k in SWEEP_NOTES:
+                                im, m = lens.generate(**dict(req, beta=1.0 if k == 0 else 0.0, notes=k, control=False))
+                                items.append(dict(label='off' if k == 0 else f'{k} notes', img=img_to_b64(im),
+                                                  cos=f'{m["cos"]:.2f}', rank=f'{m["rank_knob"]:.1f}',
+                                                  diff=pixel_diff(im, base)))
+                            rows.append(dict(name='Notes / Spatial Tiles (β = 0)', items=items))
+                            title = f'Notes sweep ({req["target"]}, sealed={req["sealed"]}, stage={req["stage"]})'
+                        out = dict(ok=True, title=title, rows=rows)
+                    else:
+                        out = dict(ok=False, error='unknown path')
+            except Exception as e:
+                out = dict(ok=False, error=f'{type(e).__name__}: {e}')
+            self._send(200, json.dumps(out).encode('utf-8'), 'application/json')
+
+    srv = ThreadingHTTPServer(('127.0.0.1', port), H)
+    url = f'http://127.0.0.1:{port}/'
+    print('SDXL-Turbo Contrast Knob at', url, '(Ctrl+C to stop)')
+    if open_browser:
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+def cli_sweep(lens, a):
+    d = os.path.join(HERE, 'runs', time.strftime('%Y%m%d-%H%M%S-') + f'img-{a.sweep}-{a.target}')
+    os.makedirs(d, exist_ok=True)
+    base = lens.base_image(a.prompt, a.steps, a.size, a.seed, sealed=a.sealed, target=a.target)
+    rows_imgs, rows_lbls, log = [], [], []
+    if a.sweep == 'beta':
+        for ctrl, tag in ((False, 'knob'), (True, 'rand')):
+            imgs, lbls = [], []
+            for b in SWEEP_BETAS:
+                im, m = lens.generate(a.prompt, target=a.target, beta=b, notes=a.notes, stage=a.stage,
+                                      step_mode=a.step_mode, sealed=a.sealed, flat=a.flat, control=ctrl,
+                                      pan=a.pan, alpha=a.alpha, steps=a.steps, size=a.size, seed=a.seed)
+                diff = pixel_diff(im, base)
+                imgs.append(im)
+                lbls.append(f'{tag} b={b} cos={m["cos"]:.2f} r={m["rank_knob"]:.1f} d={diff}')
+                log.append(dict(control=ctrl, beta=b, img_diff=diff, **m))
+                print(' ', lbls[-1], flush=True)
+            rows_imgs.append(imgs)
+            rows_lbls.append(lbls)
+    else:
+        imgs, lbls = [], []
+        for k in SWEEP_NOTES:
+            im, m = lens.generate(a.prompt, target=a.target, beta=1.0 if k == 0 else 0.0, notes=k,
+                                  stage=a.stage, step_mode=a.step_mode, sealed=a.sealed, flat=a.flat,
+                                  control=False, steps=a.steps, size=a.size, seed=a.seed)
+            diff = pixel_diff(im, base)
+            imgs.append(im)
+            lbls.append(f'{"off" if k == 0 else f"{k} notes"} cos={m["cos"]:.2f} r={m["rank_knob"]:.1f} d={diff}')
+            log.append(dict(notes=k, img_diff=diff, **m))
+            print(' ', lbls[-1], flush=True)
+        rows_imgs.append(imgs)
+        rows_lbls.append(lbls)
+    sheet = make_sheet(rows_imgs, rows_lbls)
+    sheet_path = os.path.join(d, 'sheet.png')
+    sheet.save(sheet_path)
+    with open(os.path.join(d, 'results.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(args=vars(a), rows=log), f, indent=1)
+    print('Saved:', sheet_path)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--model', default=MODEL_ID)
+    p.add_argument('--device')
+    p.add_argument('--port', type=int, default=8768)
+    p.add_argument('--no-open', action='store_true')
+    p.add_argument('--sweep', choices=['beta', 'notes'])
+    p.add_argument('--prompt', default=DEFAULT_PROMPT)
+    p.add_argument('--target', default='text', choices=['text', 'spatial', 'both'])
+    p.add_argument('--stage', default='mid', choices=['down1', 'down2', 'mid', 'up0', 'up1', 'all'])
+    p.add_argument('--step-mode', default='all', choices=['all', 'first', 'early', 'late'])
+    p.add_argument('--notes', type=int, default=0)
+    p.add_argument('--sealed', action='store_true')
+    p.add_argument('--flat', action='store_true')
+    p.add_argument('--pan', default='')
+    p.add_argument('--alpha', type=float, default=0.0)
+    p.add_argument('--steps', type=int, default=4)
+    p.add_argument('--size', type=int, default=512)
+    p.add_argument('--seed', type=int, default=42)
+    a = p.parse_args()
+    lens = TurboLens(a.model, a.device)
+    if a.sweep:
+        cli_sweep(lens, a)
+    else:
+        serve(lens, a.port, not a.no_open)
+
+
+if __name__ == '__main__':
+    main()
