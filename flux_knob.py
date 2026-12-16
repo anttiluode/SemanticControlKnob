@@ -59,6 +59,7 @@ class KleinLens:
         self.lock = threading.Lock()
         self.cache = {}
         pipe = None
+        last_err = None
         for local_only in (True, False):
             try:
                 pipe = Flux2KleinPipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16,
@@ -67,7 +68,7 @@ class KleinLens:
             except Exception as e:
                 last_err = e
         if pipe is None:
-            raise RuntimeError(f'Could not load {model_id}: {last_err}')
+            raise RuntimeError(f'Could not load {model_id}: {last_err}') from last_err   # keep where it broke
         pipe.set_progress_bar_config(disable=True)
         if self.device == 'cuda':
             pipe.enable_model_cpu_offload()     # text encoder and transformer take turns on the GPU
