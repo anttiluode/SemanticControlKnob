@@ -90,3 +90,30 @@ This is what the maths says should happen at β = 0. With one shared direction, 
 ## Related work
 
 Changing features inside a diffusion model at inference time, without training, is an active area. [FreeU](https://arxiv.org/abs/2309.11497) re-weights the UNet's backbone and skip features to improve quality. [Omegance](https://arxiv.org/abs/2411.17769) uses a single parameter to control the amount of detail. We have not found this particular knob (contrast around the shared direction, keeping every length, on words or picture positions), but we have only searched briefly and claim no priority.
+
+## A newer model: FLUX.2 [klein] 4B
+
+`flux_knob.py` puts the same knob on [FLUX.2 [klein] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+(January 2026, Apache 2.0, 4 steps). Same page, controls and sweeps.
+
+```
+pip install -U diffusers transformers accelerate
+python3.13 flux_knob.py          # http://127.0.0.1:8769/
+```
+
+The first run downloads roughly 16 GB. The text encoder and the transformer take turns on the GPU, which is how it
+fits a 12 GB card; the other one waits in ordinary RAM.
+
+Two things differ from SDXL-Turbo, so the two sets of pictures are not the same experiment:
+
+- **Text.** The words are read by Qwen3, the model family of the text experiments here. The image model takes its
+  states after encoder layers 9, 18 and 27. Layer 0 on the slider contrasts each of those three; layer L edits
+  inside the encoder. There is no pooled vector. Sealing replaces every slot after the words with the slots of an
+  empty prompt.
+- **Spatial.** There is no UNet. The knob turns the image tokens in the transformer's running state after a block,
+  not an attention module's contribution, so expect the same β to hit harder.
+
+Tested only on a tiny random copy of the pipeline (`test_flux_knob.py`): β=1 is pixel-identical, the encoding
+matches the pipeline's own, and every block and layer is reached. It has not been run on the real weights, so there
+is nothing yet to say about the pictures.
+

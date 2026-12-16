@@ -156,7 +156,8 @@ def with_map(h, feat):
 
 def spread(n, k=10):
     """Up to k layer numbers spread evenly over 1..n."""
-    return sorted({round(1 + i * (n - 1) / max(1, k - 1)) for i in range(min(k, n))})
+    k = min(k, n)
+    return sorted({round(1 + i * (n - 1) / max(1, k - 1)) for i in range(k)})
 
 
 # ------------------------------------------------------------------ SDXL-Turbo wrapper
@@ -629,7 +630,11 @@ fan(); look();
 
 def serve(lens, port=8768, open_browser=True):
     boot = dict(clip=lens.clip_layers, blocks={k: len(v) for k, v in lens.blocks.items()})
-    page = HTML.replace('/*BOOT*/null', json.dumps(boot)).encode('utf-8')
+    html = HTML
+    for old, new in getattr(lens, 'page_text', ()):     # another model's names on the same page
+        html = html.replace(old, new)
+    page = html.replace('/*BOOT*/null', json.dumps(boot)).encode('utf-8')
+    name = getattr(lens, 'name', 'SDXL-Turbo')
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -700,7 +705,7 @@ def serve(lens, port=8768, open_browser=True):
 
     srv = ThreadingHTTPServer(('127.0.0.1', port), H)
     url = f'http://127.0.0.1:{port}/'
-    print('SDXL-Turbo Contrast Knob at', url, '(Ctrl+C to stop)')
+    print(f'{name} Contrast Knob at', url, '(Ctrl+C to stop)')
     if open_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
@@ -765,11 +770,11 @@ def cli_sweep(lens, a):
     print('Saved:', sheet_path)
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--model', default=MODEL_ID)
+def parser(doc, model, stages, stage, size, port):
+    p = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--model', default=model)
     p.add_argument('--device')
-    p.add_argument('--port', type=int, default=8768)
+    p.add_argument('--port', type=int, default=port)
     p.add_argument('--no-open', action='store_true')
     p.add_argument('--sweep', choices=['beta', 'notes', 'layer'])
     p.add_argument('--beta', type=float, default=0.0, help='layer sweep: the setting tried at every layer')
@@ -778,7 +783,7 @@ def main():
     p.add_argument('--ctrl-seed', type=int, default=7919, help='which random draw the control uses')
     p.add_argument('--prompt', default=DEFAULT_PROMPT)
     p.add_argument('--target', default='text', choices=['text', 'spatial', 'both'])
-    p.add_argument('--stage', default='mid', choices=['down1', 'down2', 'mid', 'up0', 'up1', 'all'])
+    p.add_argument('--stage', default=stage, choices=stages)
     p.add_argument('--step-mode', default='all', choices=['all', 'first', 'early', 'late'])
     p.add_argument('--notes', type=int, default=0)
     p.add_argument('--sealed', action='store_true')
@@ -786,8 +791,14 @@ def main():
     p.add_argument('--pan', default='')
     p.add_argument('--alpha', type=float, default=0.0)
     p.add_argument('--steps', type=int, default=4)
-    p.add_argument('--size', type=int, default=512)
+    p.add_argument('--size', type=int, default=size)
     p.add_argument('--seed', type=int, default=42)
+    return p
+
+
+def main():
+    p = parser(__doc__, MODEL_ID, stages=['down1', 'down2', 'mid', 'up0', 'up1', 'all'], stage='mid',
+               size=512, port=8768)
     a = p.parse_args()
     lens = TurboLens(a.model, a.device)
     if a.sweep:
