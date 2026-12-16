@@ -53,13 +53,13 @@ Who did what, 48 passages, share correct (chance 0.50):
 
 | lens layer | no lens | one note | same size turn, random direction | 8 notes | 16 notes |
 |---|---|---|---|---|---|
-| 7 | 0.98 | 0.52 | 0.94 | 0.56 | 0.92 |
-| 11 | 0.96 | 0.52 | 1.00 | 0.54 | 0.90 |
-| 14 | 0.81 | 0.50 | 0.94 | 0.54 | 0.77 |
+| 7 | 0.98 | 0.52 | 0.87 | 0.56 | 0.92 |
+| 11 | 0.96 | 0.52 | 0.82 | 0.54 | 0.90 |
+| 14 | 0.81 | 0.50 | 0.81 | 0.54 | 0.77 |
 
 - One note cannot say who did what, although an equally large random turn of the tokens can. The roles are in the differences.
-- The jump from 8 to 16 notes is also where the two nouns come apart. `split` is built to tell those apart and has not been run.
-- Sharpening (beta 2) raises the margin at layer 14 and lowers it at 7 and 11. A large random turn raises it at layer 14 too.
+- Cutting the event sentence so the two nouns fall in different notes does not bring the answer back, at any cut. The jump from 8 to 16 notes is not separation alone.
+- Sharpening (beta 2) raises the margin at layer 14 and lowers it at 7 and 11. Random turns of the same size (5 draws) do not raise it at layer 14.
 - The layer-19 recovery in the open lens came through the clean passage below the lens.
 - The single note keeps a faint trace of role order (about 0.1 log-odds against 20 clean).
 
